@@ -353,7 +353,7 @@
           var it = plan[k], u, ended = false, ft = null;
           try { u = new SpeechSynthesisUtterance(it.t); } catch (e) { endOf(k); return; }
           if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-US'; }
-          u.rate = clampN(it.rate, 0.5, 1.5); u.pitch = clampN(it.pitch * (maleVoice ? 0.82 : 0.6), 0.1, 2); u.volume = clampN(it.vol, 0.2, 1);
+          u.rate = clampN(it.rate, 0.5, 1.5); u.pitch = clampN(it.pitch, 0.1, 2); u.volume = clampN(it.vol, 0.2, 1);
           function done() {
             if (ended) { return; }
             ended = true; clearTimeout(ft); uttActive = false;
