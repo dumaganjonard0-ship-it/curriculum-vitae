@@ -1,0 +1,229 @@
+/* =====================================================================
+   Extras: brand with avatar, 3D keycap buttons (Resume / Hire Me / theme cube),
+   availability badge, greeting + role typing line, one-line summary.
+   Every colour comes from the theme variables, so all four palettes work.
+   ===================================================================== */
+
+/* ---------------- navbar: brand with a mini avatar + online dot ---------------- */
+.nav-inner { max-width: 1320px; gap: 1rem; }
+.brand { align-items: center; gap: .7rem; }
+.brand-pic {
+  position: relative; flex: none; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--card-bg); border: 2px solid rgba(var(--accent-rgb), .6);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .12), 0 4px 0 var(--border), 0 8px 14px rgba(0, 0, 0, .6);
+}
+.brand-pic img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 22%; }
+.online-dot {
+  position: absolute; right: -2px; bottom: -1px; width: 11px; height: 11px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--bg); box-shadow: var(--glow);
+}
+.online-dot::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--accent); animation: dot-ping 2.2s ease-out infinite; }
+@keyframes dot-ping { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-line { display: inline-flex; align-items: baseline; }
+.brand-role { margin-top: .12rem; font-size: .62rem; font-weight: 500; letter-spacing: .07em; color: var(--muted); }
+
+/* ---------------- navbar: links + actions on one row ---------------- */
+.nav-links { display: flex; align-items: center; }
+.nav-links > a { margin-left: 1.05rem; }
+.nav-actions { display: flex; align-items: center; gap: .6rem; margin-left: 1.3rem; padding-left: 1.3rem; border-left: 1px solid var(--border); }
+.nav-links .nav-actions a { margin: 0; text-shadow: none; }
+.nav-links .nav-actions a::before, .nav-links .nav-actions a::after { content: none; display: none; }
+.nav-links .nav-actions .key { color: var(--text); text-shadow: none; }
+.nav-links .nav-actions .key:hover { color: var(--accent); }
+.nav-links .nav-actions .key-hire, .nav-links .nav-actions .key-hire:hover { color: #02100a; }
+
+/* ---------------- 3D keycap buttons: stacked side faces, a lit top face, real press-down ---------------- */
+.key {
+  --lift: 5px;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  height: 38px; padding: 0 1rem; font: 700 .8rem var(--mono); letter-spacing: .02em; text-decoration: none; white-space: nowrap;
+  color: var(--text); cursor: pointer; border-radius: 9px;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), .16), rgba(var(--accent-rgb), .04) 55%), var(--card-bg);
+  border: 1px solid rgba(var(--accent-rgb), .45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    0 1px 0 var(--border), 0 2px 0 var(--border), 0 3px 0 var(--bg-alt), 0 4px 0 var(--bg-alt), 0 5px 0 #000,
+    0 12px 16px rgba(0, 0, 0, .55);
+  transform: translateY(0);
+  transition: transform .12s cubic-bezier(.3, 1.4, .5, 1), box-shadow .12s, color .2s, filter .2s;
+}
+.key:hover { transform: translateY(-2px); filter: brightness(1.12); color: var(--accent); }
+.key:active {
+  transform: translateY(4px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 1px 0 var(--border), 0 2px 0 #000, 0 3px 6px rgba(0, 0, 0, .6);
+}
+.key:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.key-ico { display: inline-block; font-size: .95rem; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.key-resume:hover .key-ico { transform: translateY(3px); }
+.key-hire {
+  color: #02100a; border-color: transparent;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .32), rgba(255, 255, 255, 0) 45%), linear-gradient(180deg, var(--accent), var(--accent2));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .6),
+    0 1px 0 var(--accent2), 0 2px 0 var(--accent2), 0 3px 0 var(--border), 0 4px 0 var(--border), 0 5px 0 #000,
+    0 12px 18px rgba(var(--accent-rgb), .3), 0 14px 16px rgba(0, 0, 0, .5);
+}
+.key-hire:hover { color: #02100a; filter: brightness(1.1); }
+.key-hire:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 1px 0 var(--accent2), 0 2px 0 #000, 0 3px 8px rgba(var(--accent-rgb), .25); }
+
+/* theme switch: a tiny real 3D cube that rolls to the next face (= next palette) on every press */
+.key-theme { width: 42px; padding: 0; perspective: 140px; }
+.cube {
+  --r: 0deg; position: relative; width: 16px; height: 16px; transform-style: preserve-3d;
+  transform: rotateY(-30deg) rotateX(var(--r)); transition: transform .75s cubic-bezier(.3, 1.45, .4, 1);
+}
+.cube .f { position: absolute; inset: 0; border-radius: 3px; border: 1px solid rgba(255, 255, 255, .45); box-shadow: inset 0 0 6px rgba(0, 0, 0, .35); }
+.cube .f0 { transform: rotateX(0deg)   translateZ(8px); background: linear-gradient(135deg, #00ff9c, #00e5ff); }
+.cube .f1 { transform: rotateX(90deg)  translateZ(8px); background: linear-gradient(135deg, #4dc8ff, #a5b4ff); }
+.cube .f2 { transform: rotateX(180deg) translateZ(8px); background: linear-gradient(135deg, #ffb000, #ff7a3d); }
+.cube .f3 { transform: rotateX(270deg) translateZ(8px); background: linear-gradient(135deg, #ff3d6e, #ff9d5c); }
+
+/* ---------------- hero: picture row, availability pill, greeting, summary ---------------- */
+.hero-id { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; margin-bottom: .4rem; }
+.hero-id .hero-pic-wrap { margin-bottom: 2.1rem; }
+.hero-badges { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
+.hello { font-family: var(--mono); font-size: .9rem; color: var(--muted); }
+.avail {
+  position: relative; display: inline-flex; align-items: center; gap: .6rem; padding: .5rem 1rem .5rem .85rem;
+  font: 700 .78rem var(--mono); letter-spacing: .04em; color: var(--accent); border-radius: 999px;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), .18), rgba(var(--accent-rgb), .05)), var(--card-bg);
+  border: 1px solid rgba(var(--accent-rgb), .55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 2px 0 var(--border), 0 3px 0 var(--border), 0 4px 0 var(--bg-alt), 0 5px 0 #000, 0 12px 18px rgba(0, 0, 0, .5), 0 0 22px rgba(var(--accent-rgb), .15);
+  transform: perspective(520px) rotateX(10deg) rotateY(-8deg); transform-origin: 0 100%;
+  
+}
+@keyframes avail-float { 50% { transform: perspective(520px) rotateX(6deg) rotateY(-4deg) translateY(-3px); } }
+.avail-dot { position: relative; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: var(--glow); }
+.avail-dot::before, .avail-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--accent); animation: dot-ping 2s ease-out infinite; }
+.avail-dot::after { animation-delay: 1s; }
+.hero-summary { margin: .1rem 0 .8rem; max-width: 52ch; color: var(--muted); font-size: .92rem; line-height: 1.6; }
+.tagline.is-typing::after { content: ''; display: inline-block; width: .5em; height: 1.05em; margin-left: .18em; vertical-align: -.15em; background: var(--accent); box-shadow: var(--glow); animation: cursor-blink 1s steps(1) infinite; }
+
+/* ---------------- navbar room: tighten before the menu collapses ---------------- */
+@media (max-width: 1280px) {
+  .nav-links > a { margin-left: .85rem; font-size: .8rem; }
+  .nav-links > a::before { content: none; }
+  .nav-actions { margin-left: .9rem; padding-left: .9rem; }
+}
+@media (max-width: 1120px) { .brand-role { display: none; } }
+
+/* the menu collapses at 1060px now (it has more in it), same layout as the existing <900px menu */
+@media (max-width: 1060px) {
+  .nav-toggle { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 42px; height: 42px; padding: 0 9px; cursor: pointer; }
+  .nav-toggle span { display: block; height: 2px; background: var(--accent); transition: transform .2s, opacity .2s; }
+  .nav-check { display: block; position: absolute; right: 1.5rem; top: .8rem; width: 42px; height: 42px; margin: 0; opacity: 0; cursor: pointer; z-index: 2; }
+  .nav-check:focus-visible + .nav-toggle { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .nav-check:checked + .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-check:checked + .nav-toggle span:nth-child(2) { opacity: 0; }
+  .nav-check:checked + .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch;
+    background: rgba(var(--bg-rgb), .98); border-bottom: 1px solid var(--border); padding: .5rem 1.5rem 1.1rem;
+  }
+  .nav-check:checked ~ .nav-links { display: flex; }
+  .nav-links > a { margin: 0; padding: .8rem 0; font-size: .95rem; border-bottom: 1px solid var(--border); }
+  .nav-links > a::before { content: './'; }
+  .nav-actions { margin: 1rem 0 0; padding: 0; border: 0; flex-wrap: wrap; }
+  .nav-actions .key-hire { flex: 1 1 auto; }
+}
+@media (max-width: 900px) { .hero-id { justify-content: flex-start; } }
+@media (prefers-reduced-motion: reduce) {
+  .avail, .online-dot::after, .avail-dot::before, .avail-dot::after, .tagline.is-typing::after { animation: none; }
+  .cube { transition: none; }
+}
+
+.tagline { min-height: 1.7em; }
+
+/* =====================================================================
+   Scramble-and-reassemble page transition (js/assemble.js)
+   The script animates every block individually, so the old whole-band and per-card entrances are switched off.
+   ===================================================================== */
+.assemble-on .tabs [data-view].is-active { animation: none; }
+.assemble-on .tabs [data-view].is-active [data-slab],
+.assemble-on .tabs [data-view].is-active .section h2 { animation: none; }
+.asm-hold { opacity: 0; }                                         /* below-the-fold pieces wait here until you scroll to them */
+.assembling .tabs [data-view].is-active { pointer-events: none; } /* not clickable while pieces are in the air */
+
+/* keep skin tones natural: the theme tint over the profile photo is much lighter outside the default palette */
+html:not([data-theme="matrix"]) .pic-frame::after { opacity: .28; }
+
+/* on phones, Byte steps aside while the menu is open so he never covers the Resume / Hire Me keys */
+html:has(#nav-check:checked) .guide { opacity: 0; pointer-events: none; }
+
+/* ==========================================================================
+   Jigsaw page transition (js/puzzle.js): small pieces cut from the content blocks
+   ========================================================================== */
+.pz-busy [data-view].is-active { pointer-events: none; }
+.pz-busy .wipe { display: none; }
+.pz-stage { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: auto; perspective: 1400px; perspective-origin: 50% 42%; }
+.pz-piece { position: absolute; will-change: transform; contain: layout paint style; }  /* transform is the only thing that animates */
+.pz-clip { position: absolute; inset: 0; overflow: hidden; }
+.pz-clip, .pz-clip * {                                    /* the copies are pictures: no effects that cost GPU time */
+  animation: none !important; transition: none !important;  
+  filter: none !important; will-change: auto !important; transform-style: flat !important; mix-blend-mode: normal !important;
+}
+.pz-clip .slab-edge { display: none !important; }
+.pz-back { position: absolute; inset: 0; background: rgba(var(--alt-rgb, 4, 16, 11), .94); opacity: .9; }
+.pz-gloss { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(135deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, .2)); }
+.pz-o { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+@media (prefers-reduced-motion: reduce) { .pz-stage { display: none; } }
+
+/* ==========================================================================
+   Navbar links: keycap tabs (border, lift, sweep of light, lit active tab)
+   ========================================================================== */
+@media (min-width: 1061px) {
+  .navbar .nav-links > a {
+    margin-left: .4rem; padding: .42rem .8rem; border-radius: 7px; overflow: hidden;
+    border: 1px solid rgba(var(--accent-rgb), .2);
+    background: linear-gradient(180deg, rgba(var(--card-rgb), .95), rgba(var(--bg-rgb), .92));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), inset 0 -1px 0 rgba(0, 0, 0, .5), 0 2px 0 rgba(0, 0, 0, .6);
+    transition: color .2s, border-color .2s, background .2s, box-shadow .2s, transform .15s ease-out;
+  }
+  .navbar .nav-links > a::before { color: rgba(var(--accent-rgb), .55); }
+  .navbar .nav-links > a::after {                     /* a band of light that slides across on hover */
+    content: ''; position: absolute; top: 0; bottom: 0; left: -70%; width: 45%; height: auto;
+    background: linear-gradient(100deg, transparent, rgba(var(--accent-rgb), .28), transparent);
+    transform: skewX(-20deg); transition: left .55s ease; pointer-events: none;
+  }
+  .navbar .nav-links > a:hover::after, .navbar .nav-links > a:focus-visible::after { left: 130%; width: 45%; }
+  .navbar .nav-links > a:hover, .navbar .nav-links > a:focus-visible {
+    transform: translateY(-2px); border-color: rgba(var(--accent-rgb), .65);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 4px 0 rgba(0, 0, 0, .5), 0 0 14px rgba(var(--accent-rgb), .25);
+  }
+  .navbar .nav-links > a:active { transform: translateY(1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 1px 0 rgba(0, 0, 0, .6); }
+  .navbar .nav-links > a.is-active {                  /* the open page: lit tab with a glowing underline inside the border */
+    border-color: rgba(var(--accent-rgb), .85);
+    background: linear-gradient(180deg, rgba(var(--accent-rgb), .2), rgba(var(--accent-rgb), .06));
+    box-shadow: inset 0 -2px 0 var(--accent), inset 0 1px 0 rgba(255, 255, 255, .12), 0 2px 0 rgba(0, 0, 0, .6), 0 0 16px rgba(var(--accent-rgb), .35);
+  }
+  .navbar .nav-links > a.is-active::before { color: var(--accent); }
+}
+@media (min-width: 1061px) and (max-width: 1400px) {  /* a little tighter so everything still fits on one row */
+  .navbar .nav-links > a { margin-left: .3rem; padding: .38rem .55rem; }
+  .navbar .nav-links > a::before { content: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navbar .nav-links > a, .navbar .nav-links > a::after { transition: none; }
+  .navbar .nav-links > a:hover { transform: none; }
+}
+
+/* ==========================================================================
+   Back button (js/backnav.js): one small key at the top of every page except Home
+   ========================================================================== */
+.backbar { max-width: 1150px; margin: 0 auto; padding: 1rem 1.5rem 0; }
+.backbar[hidden] { display: none; }
+.back-btn {
+  display: inline-flex; align-items: center; gap: .5rem; cursor: pointer;
+  font-family: var(--mono); font-size: .8rem; line-height: 1; color: var(--accent);
+  background: rgba(var(--card-rgb), .85); border: 1px solid rgba(var(--accent-rgb), .55); border-radius: 6px;
+  padding: .5rem .85rem .5rem .65rem; min-height: 34px;
+  transition: background .2s, color .2s, box-shadow .2s, transform .2s;
+}
+.back-arrow { font-size: 1.25rem; line-height: .8; transition: transform .2s; }
+.back-btn:hover, .back-btn:focus-visible { background: var(--accent); color: #00110a; box-shadow: var(--glow); outline: none; }
+.back-btn:hover .back-arrow, .back-btn:focus-visible .back-arrow { transform: translateX(-3px); }
+.back-btn:active { transform: translateY(1px); }
+.pz-busy .back-btn { pointer-events: none; opacity: .6; }
+@media (max-width: 480px) { .backbar { padding: .8rem 1rem 0; } }
+@media (prefers-reduced-motion: reduce) { .back-btn, .back-arrow { transition: none; } }

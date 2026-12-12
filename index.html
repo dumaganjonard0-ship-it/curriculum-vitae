@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020806">
+<script defer src="js/fps.js"></script>
+<script defer src="js/theme.js"></script>
+<title>Jonard V. Dumagan — Portfolio</title>
+<meta name="description" content="Web Penetration Tester | Web Developer | Security Researcher">
+<link rel="icon" type="image/png" href="assets/tools/hydra-icon.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/docs.css">
+<link rel="stylesheet" href="css/depth3d.css">
+<link rel="stylesheet" href="css/extras.css">
+</head>
+<body id="top">
+
+<!-- Fixed visual layers (decorative) -->
+<canvas id="matrix" aria-hidden="true"></canvas>
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+<!-- Boot sequence (only shown by JavaScript, once per browser session) -->
+<div class="boot" id="boot" hidden aria-hidden="true">
+  <div class="boot-box">
+    <pre class="boot-log" id="boot-log"></pre>
+    <pre class="boot-bar" id="boot-bar"></pre>
+  </div>
+  <span class="boot-skip">[ press any key or click to skip ]</span>
+</div>
+
+<nav class="navbar" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Jonard V. Dumagan - back to top">
+      <span class="brand-pic" aria-hidden="true"><img src="uploads/profile/profile_ab964ec25a21e13e.jpg" alt="" width="38" height="38" data-hide-on-error><i class="online-dot"></i></span>
+      <span class="brand-text">
+        <span class="brand-line"><span class="t-user">jonard</span><span class="t-host">@portfolio</span><span class="t-path">:~</span><span class="t-prompt">$</span><span class="t-cursor" aria-hidden="true"></span></span>
+        <span class="brand-role">Web Penetration Tester</span>
+      </span>
+    </a>
+    <input type="checkbox" id="nav-check" class="nav-check" aria-label="Open or close the menu">
+    <label for="nav-check" class="nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
+    <div class="nav-links">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#methodology">methodology</a>
+      <a href="#certificates">certs</a>
+      <a href="#docs">docs</a>
+      <a href="#shell">shell</a>
+      <a href="#contact">contact</a>
+      <div class="nav-actions">
+        <button type="button" class="key key-theme" id="theme-btn" aria-label="Change colour theme" title="Theme: Matrix">
+          <span class="cube" aria-hidden="true"><i class="f f0"></i><i class="f f1"></i><i class="f f2"></i><i class="f f3"></i></span>
+        </button>
+        <a class="key key-resume" href="resume.html" target="_blank" rel="noopener"><span class="key-ico" aria-hidden="true">&darr;</span>Resume</a>
+        <a class="key key-hire" href="#contact">Hire Me</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" data-view="home">
+  <div class="hero-grid">
+    <div class="win hero-term" id="hero-term">
+      <div class="win-bar"><i></i><i></i><i></i><span>jonard@portfolio: ~/whoami</span></div>
+      <div class="win-body">
+        <div class="hero-id">
+          <div class="hero-pic-wrap">
+          <span class="pic-frame" data-tilt>
+            <img class="hero-pic" src="uploads/profile/profile_ab964ec25a21e13e.jpg" alt="Profile picture of Jonard V. Dumagan" data-hide-on-error>
+            <i class="pic-scan" aria-hidden="true"></i>
+          </span>
+          <span class="pic-tag" aria-hidden="true"><b></b>ONLINE</span>
+        </div>
+          <div class="hero-badges">
+            <span class="avail" role="status"><i class="avail-dot" aria-hidden="true"></i>Available for Work</span>
+            <span class="hello" aria-hidden="true">// hi, i'm Jonard</span>
+          </div>
+        </div>
+        <p class="cmd"><b>$</b> whoami</p>
+        <h1 class="glitch" data-scramble data-text="Jonard V. Dumagan">Jonard V. Dumagan</h1>
+        <p class="cmd"><b>$</b> cat role.txt</p>
+        <p class="tagline" id="tagline" data-text="Web Penetration Tester | Web Developer | Security Researcher">Web Penetration Tester | Web Developer | Security Researcher</p>
+        <p class="hero-summary">I am an aspiring cybersecurity professional and web developer focused on web application security, penetration testing, social engineering, and secure web development.</p>
+        <p class="location">📍 Bongbong, Ozamiz City, Misamis Occidental, Philippines</p>
+        <div class="hero-actions">
+          <a class="cta" href="#contact">./get_in_touch</a>
+          <a class="cta alt" href="#shell">./open_terminal</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b data-count="47">47</b><span>skills</span></div>
+          <div class="stat"><b data-count="3">3</b><span>projects</span></div>
+          <div class="stat"><b data-count="1">1</b><span>certs</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-3d" aria-hidden="true">
+      <canvas id="scene-gl"></canvas>
+      <canvas id="scene3d"></canvas>
+      <span class="hud tl">SYS://ONLINE</span>
+      <span class="hud tr" id="hud-clock">--:--:--</span>
+      <pre class="hud-log" id="hud-log"></pre>
+      <span class="hud bl">ENC: AES-256 // TLS 1.3</span>
+      <span class="hud br" id="hud-coords">X:0.00 Y:0.00</span>
+      <span class="hud bm" id="hud-hint"></span>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="band" id="about" data-view="about">
+  <section class="section reveal">
+    <h2><span class="h-text">cat about.txt</span></h2>
+    <p class="prose">I am an aspiring cybersecurity professional and web developer focused on web application security, penetration testing, social engineering, and secure web development. My experience combines hands-on web penetration testing with web development, allowing me to approach applications from both an offensive and defensive perspective. I have built intentionally vulnerable web applications and virtual security laboratories to practice reconnaissance, enumeration, vulnerability identification, exploitation, privilege escalation, post-exploitation, cleanup, and security reporting. I also have an interest in social engineering and human-factor security, studying how attackers can exploit human behavior and organizational processes. I primarily use Kali Linux and have hands-on experience with security tools such as Burp Suite, Nmap, Gobuster, and Metasploit, along with basic experience using Wireshark. On the development side, I work with HTML, CSS, JavaScript, React, PHP, Node.js, and MySQL, with foundational knowledge of Python and Bash scripting. I am largely self-taught and continuously improve my skills through hands-on laboratories, TryHackMe, Hack The Box, personal security research, and practical development projects.</p>
+  </section>
+</div>
+
+<div class="band alt" data-view="about">
+  <section class="section reveal">
+    <h2><span class="h-text">cat security_philosophy.md</span></h2>
+    <p class="prose">I believe effective cybersecurity requires understanding both technical vulnerabilities and human factors. Web applications can contain technical weaknesses, while organizations can also face risks resulting from human behavior, insufficient security awareness, or poorly defined processes. My goal is to understand both attack surfaces and use that knowledge to identify weaknesses, communicate risk clearly, and contribute to stronger security practices.</p>
+  </section>
+</div>
+
+<div class="band" id="skills" data-view="skills">
+  <section class="section reveal">
+    <h2><span class="h-text">ls -la ./skills</span></h2>
+    <div class="skills-grid">
+<div class="skill-card" data-slab><h3>Web Penetration Testing</h3><ul><li>Reconnaissance</li><li>Passive &amp; Active Reconnaissance</li><li>Scanning &amp; Enumeration</li><li>Vulnerability Assessment</li><li>Web Application Testing</li><li>Exploitation</li><li>Privilege Escalation</li><li>Post-Exploitation</li><li>Security Reporting</li><li>Vulnerability Documentation</li><li>Remediation Analysis</li></ul></div>
+<div class="skill-card" data-slab><h3>Web Application Security</h3><ul><li>SQL Injection</li><li>Cross-Site Scripting (XSS)</li><li>IDOR / Broken Access Control</li><li>Authentication Vulnerabilities</li><li>File Upload Vulnerabilities</li><li>Privilege Escalation</li><li>Basic Web Application Security Testing</li></ul></div>
+<div class="skill-card" data-slab><h3>Social Engineering &amp; Human Security</h3><ul><li>Social Engineering Fundamentals</li><li>Human-Factor Security</li><li>Phishing Awareness Concepts</li><li>Pretexting Concepts</li><li>Security Awareness Testing</li><li>Identifying Social Engineering Attack Vectors</li><li>Social Engineering Risk Assessment</li><li>Security Awareness &amp; Mitigation</li></ul></div>
+<div class="skill-card" data-slab><h3>Security Tools</h3><ul><li>Burp Suite</li><li>Nmap</li><li>Gobuster</li><li>Metasploit</li><li>Wireshark — Basic</li><li>Kali Linux</li><li>Hydra</li></ul></div>
+<div class="skill-card" data-slab><h3>Web Development</h3><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>PHP</li><li>Node.js</li><li>MySQL</li></ul></div>
+<div class="skill-card" data-slab><h3>Scripting</h3><ul><li>Python — Basic</li><li>Bash — Basic</li></ul></div>
+<div class="skill-card" data-slab><h3>Security Practice</h3><ul><li>TryHackMe</li><li>Hack The Box</li><li>Personal Security Research</li><li>Virtual Security Laboratories</li><li>Intentionally Vulnerable Applications</li></ul></div>
+</div>
+
+    <h3 class="sub-h"><span>$</span> ls ./toolkit</h3>
+    <div class="toolkit-grid">
+<div class="tool-tile feat" data-slab><div class="tool-logo"><img src="assets/tools/hydra.png" alt="Hydra logo" width="360" height="360" loading="lazy"></div><div class="tool-info"><h4>Hydra</h4><p class="tool-tag">Login auditing</p><p class="tool-desc">Fast, parallel login auditing for checking password policies. I only use it in my own labs and on systems I am authorized to test.</p><button type="button" class="cta alt" data-shell-run="hydra --demo">./hydra --demo</button></div></div>
+<div class="tool-tile" data-slab><div class="tool-logo"><img src="assets/tools/burp.png" alt="Burp Suite logo" width="256" height="256" loading="lazy"></div><div class="tool-info"><h4>Burp Suite</h4><p class="tool-tag">Web proxy &amp; scanner</p></div></div>
+<div class="tool-tile" data-slab><div class="tool-logo"><img src="assets/tools/nmap.png" alt="Nmap logo" width="256" height="256" loading="lazy"></div><div class="tool-info"><h4>Nmap</h4><p class="tool-tag">Network discovery</p></div></div>
+<div class="tool-tile" data-slab><div class="tool-logo"><img src="assets/tools/gobuster.png" alt="Gobuster logo" width="256" height="256" loading="lazy"></div><div class="tool-info"><h4>Gobuster</h4><p class="tool-tag">Directory brute-force</p></div></div>
+<div class="tool-tile" data-slab><div class="tool-logo"><img src="assets/tools/metasploit.png" alt="Metasploit logo" width="256" height="256" loading="lazy"></div><div class="tool-info"><h4>Metasploit</h4><p class="tool-tag">Exploitation framework</p></div></div>
+<div class="tool-tile" data-slab><div class="tool-logo"><img src="assets/tools/wireshark.png" alt="Wireshark logo" width="256" height="256" loading="lazy"></div><div class="tool-info"><h4>Wireshark</h4><p class="tool-tag">Packet analysis</p></div></div>
+<div class="tool-tile" data-slab><div class="tool-logo"><img src="assets/tools/kali.png" alt="Kali Linux logo" width="256" height="256" loading="lazy"></div><div class="tool-info"><h4>Kali Linux</h4><p class="tool-tag">Pen-testing OS</p></div></div>
+    </div>
+  </section>
+</div>
+
+<div class="band alt" id="projects" data-view="projects">
+  <section class="section reveal">
+    <h2><span class="h-text">./run_projects.sh</span></h2>
+    <div class="project-grid">
+<div class="project-card" data-slab><a class="card-link" href="vulnschool.html" aria-label="Open VulnSchool - Intentionally Vulnerable Web App"></a><div class="win-bar"><i></i><i></i><i></i><span>VulnSchool - Intentionally Vulnerable Web App</span></div>
+<span class="shot-link"><img src="uploads/projects/thumb_proj_vulnschool.jpg" alt="Screenshot of VulnSchool - Intentionally Vulnerable Web App" loading="lazy"></span>
+<div class="project-body"><h3>VulnSchool - Intentionally Vulnerable Web App</h3><p class="prose">A DVWA-style, intentionally vulnerable school management system I built in PHP, MySQL and JavaScript for hands-on web penetration testing practice. Every module has Low / Medium / High difficulty so you can compare exploitable code, weak filtering and the properly fixed version.<br>
+<br>
+Covers SQL injection (auth bypass, UNION, cookie- and header-based, boolean / error / time-based blind), stored XSS, IDOR, CSRF and social engineering scenarios, plus an &quot;XSS Guardian&quot; that detects stored payloads and resets the whole lab. For educational use in an isolated lab only.</p><div class="project-links"><span class="btn-primary">Live Demo</span></div></div></div>
+<div class="project-card" data-slab><a class="card-link" href="https://dumaganjonard0-ship-it.github.io/calculator/" aria-label="Open Jonard Scientific Calculator"></a><div class="win-bar"><i></i><i></i><i></i><span>Jonard Scientific Calculator</span></div>
+<span class="shot-link"><img src="uploads/projects/thumb_proj_calculator.jpg" alt="Screenshot of Jonard Scientific Calculator" loading="lazy"></span>
+<div class="project-body"><h3>Jonard Scientific Calculator</h3><p class="prose">A 3D hacker-themed scientific calculator built with plain HTML, CSS and JavaScript. It has 40+ functions, DEG/RAD/GRAD modes, memory keys, a shift layer, sound effects, and a body you can flip over to see the back panel.</p><div class="project-links"><span class="btn-primary">Live Demo</span><a class="text-link src-link" href="https://github.com/dumaganjonard0-ship-it/calculator">Source code on GitHub</a></div></div></div>
+<div class="project-card" data-slab><a class="card-link" href="https://dumaganjonard0-ship-it.github.io/rock-paper-scissors/" aria-label="Open RPS//EXPLOIT"></a><div class="win-bar"><i></i><i></i><i></i><span>RPS//EXPLOIT</span></div>
+<span class="shot-link"><img src="uploads/projects/thumb_proj_rps_exploit.jpg" alt="Screenshot of RPS//EXPLOIT" loading="lazy"></span>
+<div class="project-body"><h3>RPS//EXPLOIT</h3><p class="prose">A 3D hacker-style Rock Paper Scissors game. Outplay the firewall AI with animated 3D cubes, sound effects and keyboard controls. Win 5 rounds to get root access.</p><div class="project-links"><span class="btn-primary">Live Demo</span><a class="text-link src-link" href="https://github.com/dumaganjonard0-ship-it/rock-paper-scissors">Source code on GitHub</a></div></div></div>
+    </div>
+  </section>
+</div>
+
+<div class="band" id="methodology" data-view="methodology">
+  <section class="section reveal">
+    <h2><span class="h-text">./methodology --pipeline</span></h2>
+    <div class="methodology-grid">
+<div class="method-step" data-slab><span class="step-num">01</span><h3>Authorization &amp; Scope</h3><p>Establish the testing scope, objectives, rules of engagement, and authorized targets before beginning security testing.</p></div>
+<div class="method-step" data-slab><span class="step-num">02</span><h3>Reconnaissance</h3><p>Gather relevant information about the target using passive or active reconnaissance techniques, depending on the testing scope.</p></div>
+<div class="method-step" data-slab><span class="step-num">03</span><h3>Scanning &amp; Enumeration</h3><p>Identify exposed services, technologies, directories, endpoints, applications, and potential attack surfaces.</p></div>
+<div class="method-step" data-slab><span class="step-num">04</span><h3>Vulnerability Analysis</h3><p>Analyze discovered functionality and services to identify potential security weaknesses and determine which findings require further validation.</p></div>
+<div class="method-step" data-slab><span class="step-num">05</span><h3>Exploitation</h3><p>Safely validate confirmed vulnerabilities and demonstrate their potential impact within the authorized testing environment.</p></div>
+<div class="method-step" data-slab><span class="step-num">06</span><h3>Privilege Escalation</h3><p>Where applicable, investigate whether weaknesses can be leveraged to obtain higher privileges following initial access.</p></div>
+<div class="method-step" data-slab><span class="step-num">07</span><h3>Social Engineering Assessment</h3><p>Where explicitly authorized, assess human-factor security risks and organizational exposure to social-engineering techniques.</p></div>
+<div class="method-step" data-slab><span class="step-num">08</span><h3>Post-Exploitation</h3><p>Assess the potential impact of successful exploitation while remaining within the defined testing scope.</p></div>
+<div class="method-step" data-slab><span class="step-num">09</span><h3>Cleanup</h3><p>Remove testing artifacts and restore the laboratory environment where appropriate.</p></div>
+<div class="method-step" data-slab><span class="step-num">10</span><h3>Reporting</h3><p>Document findings with evidence, technical details, impact, reproduction steps, severity, and recommended remediation.</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="band alt" id="certificates" data-view="certificates">
+  <section class="section reveal">
+    <h2><span class="h-text">ls ./certificates</span></h2>
+      <div class="cert-showcase">
+<figure class="cert-figure" data-slab><a class="cert-link" href="uploads/certificates/cert_c4f408590758a889.png" target="_blank" rel="noopener" title="View full-size image" data-title="TryHackMe - Pre Security Learning Path"><img src="uploads/certificates/thumb_cert_c4f408590758a889.png" alt="TryHackMe - Pre Security Learning Path" loading="lazy"></a><figcaption>TryHackMe - Pre Security Learning Path</figcaption></figure>
+      </div>
+  </section>
+</div>
+
+<div class="band" data-view="about">
+  <section class="section reveal">
+    <h2><span class="h-text">cat career_objective.txt</span></h2>
+    <p class="prose">I am seeking opportunities where I can continue developing my skills in Web Application Security, Penetration Testing, Social Engineering &amp; Security Awareness, Application Security, Vulnerability Assessment, Security Research, Web Development, and Security-focused Development. I am particularly interested in junior-level roles where I can work with experienced security or development teams, contribute to real-world projects, and continue building practical expertise.</p>
+  </section>
+</div>
+
+<div class="band alt" id="docs" data-view="docs">
+  <section class="section reveal">
+    <h2><span class="h-text">ls ./docs</span></h2>
+
+    <article class="doc-file win">
+      <div class="win-bar"><i></i><i></i><i></i><span>docs/Dumagan_Ethical_Hacking_Vulnerability_Report.pdf</span></div>
+      <div class="doc-file-body">
+        
+        <a class="doc-cover shot-link" href="docs/report-cover.png" target="_blank" rel="noopener" title="Preview the cover" data-title="Ethical Hacking Engagement Report (cover)">
+          <img src="docs/report-cover-thumb.png" alt="Cover page of the Ethical Hacking Engagement Report" width="240" height="310" loading="lazy">
+        </a>
+        
+        <div class="doc-file-main">
+          <p class="doc-kicker">pentest report</p>
+          <h3>Ethical Hacking Engagement Report</h3>
+          <p class="doc-sub">Simulated black-box and authenticated penetration tests</p>
+          <p class="prose">Two self-directed penetration tests against intentionally vulnerable VulnHub machines, run end to end from network discovery to root. Both targets were fully compromised. The root causes are common in real systems: outdated software, verbose login errors, weak credentials, and loose permissions on files and privileged binaries.</p>
+          <ul class="doc-meta">
+            <li><b>11</b> pages</li>
+            <li><b>27 KB</b> PDF</li>
+            <li>Self-directed lab exercise (VulnHub)</li>
+          </ul>
+          
+          <div class="hero-actions">
+            <a class="cta" href="docs/Dumagan_Ethical_Hacking_Vulnerability_Report.pdf" target="_blank" rel="noopener">./open_report</a>
+            <a class="cta alt" href="docs/Dumagan_Ethical_Hacking_Vulnerability_Report.pdf" download>./download.pdf</a>
+          </div>
+          
+        </div>
+      </div>
+      <div class="doc-stats">
+        <div class="doc-stat"><b>2/2</b><span>machines rooted</span></div>
+        <div class="doc-stat"><b>8</b><span>findings</span></div>
+        <div class="doc-sev">
+          <div class="units" role="img" aria-label="Findings by severity">
+<i class="unit sev-critical"></i><i class="unit sev-critical"></i><i class="unit sev-critical"></i><i class="unit sev-critical"></i><i class="unit sev-high"></i><i class="unit sev-medium"></i><i class="unit sev-medium"></i><i class="unit sev-medium"></i>
+          </div>
+          <ul class="legend">
+<li><i class="dot sev-critical"></i><b>4</b> Critical</li><li><i class="dot sev-high"></i><b>1</b> High</li><li><i class="dot sev-medium"></i><b>3</b> Medium</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <h3 class="sub-h"><span>$</span> cat engagements</h3>
+    <div class="eng-grid">
+<section class="eng" id="eng-mr-robot"><header class="eng-head"><h3>Mr. Robot: 1</h3><p class="eng-meta"><span>target <b>10.0.2.4</b></span><span class="eng-result">Root shell obtained, all 3 keys captured</span></p></header>
+<p class="eng-intro">A WordPress box. A small web-only attack surface turned into full compromise through one leaked wordlist, one chatty login form and a few permission mistakes.</p><h4 class="eng-label">attack path</h4><ol class="chain"><li><b>Recon</b><span>Host discovery and a full TCP sweep showed a web-only surface: HTTP and HTTPS on Apache, with SSH closed.</span></li><li><b>Enumerate</b><span>WhatWeb, Gobuster and WPScan fingerprinted WordPress 4.3.1. The robots.txt file exposed the first key and a custom password wordlist (858,160 lines, about 11,452 unique).</span></li><li><b>Find the user</b><span>The login form gave different errors for unknown and known usernames, which confirmed the account elliot.</span></li><li><b>Get credentials</b><span>A dictionary attack with the deduplicated wordlist recovered the admin password. There was no lockout or rate limiting.</span></li><li><b>Foothold</b><span>The WordPress Theme Editor let an admin replace 404.php with a PHP reverse shell, giving a shell as the web user daemon.</span></li><li><b>Move sideways</b><span>A world-readable MD5 hash in the robot user&#x27;s home directory was cracked offline with John the Ripper, then su to robot.</span></li><li><b>Root</b><span>A legacy SUID nmap binary has an interactive mode that can spawn a shell, and the shell inherited root. All three keys recovered.</span></li></ol>
+<h4 class="eng-label">findings</h4><div class="finding-list"><details class="finding"><summary><span class="f-id">MR-F1</span><span class="f-title">Username enumeration via verbose login errors</span><span class="sev-badge sev-medium">medium</span></summary><div class="f-body"><p><b>What</b>The login form returns different errors for an unknown username and for a known username with a wrong password. That confirmed elliot as a valid account.</p><p><b>Impact</b>Lets an attacker confirm accounts before a brute-force or credential-stuffing attack.</p><p class="f-fix"><b>Fix</b>Return one generic error for every failed login.</p></div></details><details class="finding"><summary><span class="f-id">MR-F2</span><span class="f-title">Weak credential hygiene, brute-forceable login</span><span class="sev-badge sev-high">high</span></summary><div class="f-body"><p><b>What</b>With a confirmed username and no lockout or rate limiting, a dictionary attack against the login form recovered the password.</p><p><b>Impact</b>Full authenticated access to the WordPress admin panel as elliot.</p><p class="f-fix"><b>Fix</b>Add account lockout or rate limiting and enforce a strong password policy.</p></div></details><details class="finding"><summary><span class="f-id">MR-F3</span><span class="f-title">Authenticated RCE via the WordPress Theme Editor</span><span class="sev-badge sev-critical">critical</span></summary><div class="f-body"><p><b>What</b>Appearance, then Theme Editor, lets any user with the edit_themes capability (admins by default) change PHP theme files from the browser. I used it to overwrite the active theme&#x27;s 404.php with a reverse shell.</p><p><b>Impact</b>Code execution as the web server user (daemon), the first shell on the host.</p><p class="f-fix"><b>Fix</b>Disable the editors in production with DISALLOW_FILE_EDIT and keep WordPress core and themes updated.</p></div></details><details class="finding"><summary><span class="f-id">MR-F4</span><span class="f-title">World-readable password hash file</span><span class="sev-badge sev-medium">medium</span></summary><div class="f-body"><p><b>What</b>The robot user&#x27;s home directory held a world-readable MD5 hash file, while the second key file was correctly restricted.</p><p><b>Impact</b>Offline cracking with John the Ripper allowed a move from daemon to robot.</p><p class="f-fix"><b>Fix</b>Make credential material readable only by its owner.</p></div></details><details class="finding"><summary><span class="f-id">MR-F5</span><span class="f-title">Privilege escalation via SUID nmap</span><span class="sev-badge sev-critical">critical</span></summary><div class="f-body"><p><b>What</b>A legacy /usr/local/bin/nmap had the SUID bit set. Its interactive mode can spawn an operating-system shell, which inherits root.</p><p><b>Impact</b>Full root shell and all three keys recovered.</p><p class="f-fix"><b>Fix</b>Remove the SUID bit (chmod u-s) from nmap and from any binary that does not strictly need it.</p></div></details></div></section>
+<section class="eng" id="eng-kioptrix"><header class="eng-head"><h3>Kioptrix: Level 1</h3><p class="eng-meta"><span>target <b>10.0.2.5</b></span><span class="eng-result">Root shell obtained via kernel exploit</span></p></header>
+<p class="eng-intro">An early-2000s Red Hat box. One outdated web stack was enough to collapse the whole privilege boundary in a single chain.</p><h4 class="eng-label">attack path</h4><ol class="chain"><li><b>Recon</b><span>The VM needed a virtual NIC change (Intel PRO/1000 to PCnet-PCI II) to show up on the lab network. A service scan found legacy Red Hat Linux with OpenSSH 2.9p2, Apache 1.3.20 with mod_ssl 2.8.4 and OpenSSL 0.9.6b, RPC and Samba.</span></li><li><b>Try Samba</b><span>Null-session SMB access was open. The Samba trans2open exploit through Metasploit gave no stable session, so I pivoted.</span></li><li><b>Match the exploit</b><span>Searchsploit matched the mod_ssl and OpenSSL versions to the public OpenFuck overflow. I confirmed the offsets by hand against the exploit&#x27;s lookup table.</span></li><li><b>Fix the exploit</b><span>The first run lost its shell because the exploit downloads a helper file from a long-dead URL. I hosted the helper locally and patched the exploit to fetch it from my attacker host, and the next run (offset 0x6b) worked.</span></li><li><b>Root</b><span>The helper, a ptrace/kmod kernel exploit, escalated the new shell straight to root in one chain.</span></li></ol>
+<h4 class="eng-label">findings</h4><div class="finding-list"><details class="finding"><summary><span class="f-id">KIO-F1</span><span class="f-title">Anonymous SMB access on outdated Samba</span><span class="sev-badge sev-medium">medium</span></summary><div class="f-body"><p><b>What</b>Null-session enumeration of shares and host details worked, and the protocol behavior matched the old, vulnerable 2.2.x branch.</p><p><b>Impact</b>Information disclosure that helps an attacker&#x27;s recon. The trans2open exploit gave no stable session on this build.</p><p class="f-fix"><b>Fix</b>Disable anonymous and null-session SMB access.</p></div></details><details class="finding"><summary><span class="f-id">KIO-F2</span><span class="f-title">Remote buffer overflow in Apache mod_ssl (OpenFuck)</span><span class="sev-badge sev-critical">critical</span></summary><div class="f-body"><p><b>What</b>Apache 1.3.20 with mod_ssl 2.8.4 and OpenSSL 0.9.6b is publicly known to be exploitable. The flaw affects mod_ssl before 2.8.7.</p><p><b>Impact</b>Remote, unauthenticated code execution against the web server over SSL.</p><p class="f-fix"><b>Fix</b>Retire the end-of-life Apache, mod_ssl and OpenSSL stack.</p></div></details><details class="finding"><summary><span class="f-id">KIO-F3</span><span class="f-title">Local kernel privilege escalation (ptrace/kmod)</span><span class="sev-badge sev-critical">critical</span></summary><div class="f-body"><p><b>What</b>A kernel exploit for a known ptrace and module-loading race, compiled on the target, escalated the fresh shell to root.</p><p><b>Impact</b>Immediate root shell, with no extra enumeration or credential theft needed.</p><p class="f-fix"><b>Fix</b>Patch or replace the end-of-life kernel and keep a regular patch cadence.</p></div></details></div></section>
+</div>
+
+    <div class="doc-two">
+      <section class="doc-box">
+        <h3 class="sub-h"><span>$</span> cat remediation_roadmap</h3>
+        <ol class="roadmap">
+<li><span>Patch or decommission end-of-life OS and services (Apache, mod_ssl, OpenSSL, kernel, WordPress core)</span><em>KIO-F2, KIO-F3, MR-F3</em></li><li><span>Remove unnecessary SUID bits from utilities that can spawn shells</span><em>MR-F5</em></li><li><span>Disable the WordPress Theme and Plugin editor in production</span><em>MR-F3</em></li><li><span>Use generic login errors and add lockout or rate limiting</span><em>MR-F1, MR-F2</em></li><li><span>Disable anonymous and null-session SMB access</span><em>KIO-F1</em></li><li><span>Restrict credential and hash files to their owner</span><em>MR-F4</em></li>
+        </ol>
+      </section>
+      <section class="doc-box">
+        <h3 class="sub-h"><span>$</span> cat scope_and_tools</h3>
+        <dl class="scope">
+<div><dt>Type</dt><dd>Authorized self-directed training exercise (home lab)</dd></div><div><dt>Network</dt><dd>Isolated VirtualBox NAT network</dd></div><div><dt>Style</dt><dd>Black-box, unauthenticated start, full chain to root</dd></div><div><dt>Attacker</dt><dd>Kali Linux</dd></div><div><dt>Objective</dt><dd>Recover all CTF flags and obtain root access</dd></div>
+        </dl>
+        <ul class="phase-row" aria-label="Methodology phases">
+<li>Reconnaissance</li><li>Enumeration</li><li>Vulnerability analysis</li><li>Exploitation</li><li>Post-exploitation</li>
+        </ul>
+        <div class="tool-groups"><div class="tool-group"><h4>Recon</h4><ul><li>Nmap</li><li>WhatWeb</li><li>Gobuster</li><li>cURL</li></ul></div><div class="tool-group"><h4>Web / CMS</h4><ul><li>WPScan</li><li>Browser DevTools</li></ul></div><div class="tool-group"><h4>Credentials</h4><ul><li>Hydra</li><li>John the Ripper</li></ul></div><div class="tool-group"><h4>Exploitation</h4><ul><li>Metasploit</li><li>Searchsploit</li><li>GCC</li></ul></div><div class="tool-group"><h4>Post-exploitation</h4><ul><li>netcat</li><li>Python pty</li><li>SUID and kernel privesc</li></ul></div><div class="tool-group"><h4>Lab</h4><ul><li>VirtualBox</li><li>Kali Linux</li></ul></div></div>
+      </section>
+    </div>
+
+    <p class="doc-note">Everything in this report was done in an isolated VirtualBox lab against machines I own and that are built to be attacked. No production systems or third parties were involved.</p>
+  </section>
+</div>
+
+<!-- Interactive terminal: needs JavaScript, so it stays hidden without it -->
+<div class="band alt" id="shell" data-view="shell" hidden>
+  <section class="section reveal">
+    <h2><span class="h-text">./interactive_shell</span></h2>
+    <div class="win shell" id="shell-win" data-shell="{&quot;handle&quot;: &quot;jonard&quot;, &quot;name&quot;: &quot;Jonard V. Dumagan&quot;, &quot;tagline&quot;: &quot;Web Penetration Tester | Web Developer | Security Researcher&quot;, &quot;location&quot;: &quot;Bongbong, Ozamiz City, Misamis Occidental, Philippines&quot;, &quot;email&quot;: &quot;dumaganjonard0@gmail.com&quot;, &quot;about&quot;: &quot;I am an aspiring cybersecurity professional and web developer focused on web application security, penetration testing, social engineering, and secure web development. My experience combines hands-on web penetration testing with web development, allowing me to approach applications from both an offensive and defensive perspective. I have built intentionally vulnerable web applications and virtual security laboratories to practice reconnaissance, enumeration, vulnerability identification, exploitation, privilege escalation, post-exploitation, cleanup, and security reporting. I also have an interest in social engineering and human-factor security, studying how attackers can exploit human behavior and organizational processes. I primarily use Kali Linux and have hands-on experience with security tools such as Burp Suite, Nmap, Gobuster, and Metasploit, along with basic experience using Wireshark. On the development side, I work with HTML, CSS, JavaScript, React, PHP, Node.js, and MySQL, with foundational knowledge of Python and Bash scripting. I am largely self-taught and continuously improve my skills through hands-on laboratories, TryHackMe, Hack The Box, personal security research, and practical development projects.&quot;, &quot;skills&quot;: {&quot;Web Penetration Testing&quot;: [&quot;Reconnaissance&quot;, &quot;Passive &amp; Active Reconnaissance&quot;, &quot;Scanning &amp; Enumeration&quot;, &quot;Vulnerability Assessment&quot;, &quot;Web Application Testing&quot;, &quot;Exploitation&quot;, &quot;Privilege Escalation&quot;, &quot;Post-Exploitation&quot;, &quot;Security Reporting&quot;, &quot;Vulnerability Documentation&quot;, &quot;Remediation Analysis&quot;], &quot;Web Application Security&quot;: [&quot;SQL Injection&quot;, &quot;Cross-Site Scripting (XSS)&quot;, &quot;IDOR / Broken Access Control&quot;, &quot;Authentication Vulnerabilities&quot;, &quot;File Upload Vulnerabilities&quot;, &quot;Privilege Escalation&quot;, &quot;Basic Web Application Security Testing&quot;], &quot;Social Engineering &amp; Human Security&quot;: [&quot;Social Engineering Fundamentals&quot;, &quot;Human-Factor Security&quot;, &quot;Phishing Awareness Concepts&quot;, &quot;Pretexting Concepts&quot;, &quot;Security Awareness Testing&quot;, &quot;Identifying Social Engineering Attack Vectors&quot;, &quot;Social Engineering Risk Assessment&quot;, &quot;Security Awareness &amp; Mitigation&quot;], &quot;Security Tools&quot;: [&quot;Burp Suite&quot;, &quot;Nmap&quot;, &quot;Gobuster&quot;, &quot;Metasploit&quot;, &quot;Wireshark — Basic&quot;, &quot;Kali Linux&quot;, &quot;Hydra&quot;], &quot;Web Development&quot;: [&quot;HTML&quot;, &quot;CSS&quot;, &quot;JavaScript&quot;, &quot;React&quot;, &quot;PHP&quot;, &quot;Node.js&quot;, &quot;MySQL&quot;], &quot;Scripting&quot;: [&quot;Python — Basic&quot;, &quot;Bash — Basic&quot;], &quot;Security Practice&quot;: [&quot;TryHackMe&quot;, &quot;Hack The Box&quot;, &quot;Personal Security Research&quot;, &quot;Virtual Security Laboratories&quot;, &quot;Intentionally Vulnerable Applications&quot;]}, &quot;projects&quot;: [{&quot;title&quot;: &quot;VulnSchool - Intentionally Vulnerable Web App&quot;, &quot;desc&quot;: &quot;A DVWA-style, intentionally vulnerable school management system I built in PHP, MySQL and JavaScript for hands-on web penetration testing practice. Every module has Low / Medium / High difficulty so you can compare exploitable code, weak filtering and the properly fixed version.\n\nCovers SQL injection (auth bypass, UNION, cookie- and header-based, boolean / error / time-based blind), stored XSS, IDOR, CSRF and social engineering scenarios, plus an \&quot;XSS Guardian\&quot; that detects stored payloads and resets the whole lab. For educational use in an isolated lab only.&quot;, &quot;url&quot;: &quot;vulnschool.html&quot;, &quot;repo&quot;: &quot;&quot;}, {&quot;title&quot;: &quot;Jonard Scientific Calculator&quot;, &quot;desc&quot;: &quot;A 3D hacker-themed scientific calculator built with plain HTML, CSS and JavaScript. It has 40+ functions, DEG/RAD/GRAD modes, memory keys, a shift layer, sound effects, and a body you can flip over to see the back panel.&quot;, &quot;url&quot;: &quot;https://dumaganjonard0-ship-it.github.io/calculator/&quot;, &quot;repo&quot;: &quot;&quot;}, {&quot;title&quot;: &quot;RPS//EXPLOIT&quot;, &quot;desc&quot;: &quot;A 3D hacker-style Rock Paper Scissors game. Outplay the firewall AI with animated 3D cubes, sound effects and keyboard controls. Win 5 rounds to get root access.&quot;, &quot;url&quot;: &quot;https://dumaganjonard0-ship-it.github.io/rock-paper-scissors/&quot;, &quot;repo&quot;: &quot;&quot;}], &quot;method&quot;: [{&quot;n&quot;: &quot;01&quot;, &quot;title&quot;: &quot;Authorization &amp; Scope&quot;, &quot;desc&quot;: &quot;Establish the testing scope, objectives, rules of engagement, and authorized targets before beginning security testing.&quot;}, {&quot;n&quot;: &quot;02&quot;, &quot;title&quot;: &quot;Reconnaissance&quot;, &quot;desc&quot;: &quot;Gather relevant information about the target using passive or active reconnaissance techniques, depending on the testing scope.&quot;}, {&quot;n&quot;: &quot;03&quot;, &quot;title&quot;: &quot;Scanning &amp; Enumeration&quot;, &quot;desc&quot;: &quot;Identify exposed services, technologies, directories, endpoints, applications, and potential attack surfaces.&quot;}, {&quot;n&quot;: &quot;04&quot;, &quot;title&quot;: &quot;Vulnerability Analysis&quot;, &quot;desc&quot;: &quot;Analyze discovered functionality and services to identify potential security weaknesses and determine which findings require further validation.&quot;}, {&quot;n&quot;: &quot;05&quot;, &quot;title&quot;: &quot;Exploitation&quot;, &quot;desc&quot;: &quot;Safely validate confirmed vulnerabilities and demonstrate their potential impact within the authorized testing environment.&quot;}, {&quot;n&quot;: &quot;06&quot;, &quot;title&quot;: &quot;Privilege Escalation&quot;, &quot;desc&quot;: &quot;Where applicable, investigate whether weaknesses can be leveraged to obtain higher privileges following initial access.&quot;}, {&quot;n&quot;: &quot;07&quot;, &quot;title&quot;: &quot;Social Engineering Assessment&quot;, &quot;desc&quot;: &quot;Where explicitly authorized, assess human-factor security risks and organizational exposure to social-engineering techniques.&quot;}, {&quot;n&quot;: &quot;08&quot;, &quot;title&quot;: &quot;Post-Exploitation&quot;, &quot;desc&quot;: &quot;Assess the potential impact of successful exploitation while remaining within the defined testing scope.&quot;}, {&quot;n&quot;: &quot;09&quot;, &quot;title&quot;: &quot;Cleanup&quot;, &quot;desc&quot;: &quot;Remove testing artifacts and restore the laboratory environment where appropriate.&quot;}, {&quot;n&quot;: &quot;10&quot;, &quot;title&quot;: &quot;Reporting&quot;, &quot;desc&quot;: &quot;Document findings with evidence, technical details, impact, reproduction steps, severity, and recommended remediation.&quot;}], &quot;certs&quot;: [&quot;TryHackMe - Pre Security Learning Path&quot;], &quot;social&quot;: [], &quot;report&quot;: {&quot;title&quot;: &quot;Ethical Hacking Engagement Report&quot;, &quot;pages&quot;: 11, &quot;pdf&quot;: &quot;docs/Dumagan_Ethical_Hacking_Vulnerability_Report.pdf&quot;, &quot;engagements&quot;: [{&quot;name&quot;: &quot;Mr. Robot: 1&quot;, &quot;result&quot;: &quot;Root shell obtained, all 3 keys captured&quot;, &quot;findings&quot;: [{&quot;id&quot;: &quot;MR-F1&quot;, &quot;title&quot;: &quot;Username enumeration via verbose login errors&quot;, &quot;sev&quot;: &quot;medium&quot;}, {&quot;id&quot;: &quot;MR-F2&quot;, &quot;title&quot;: &quot;Weak credential hygiene, brute-forceable login&quot;, &quot;sev&quot;: &quot;high&quot;}, {&quot;id&quot;: &quot;MR-F3&quot;, &quot;title&quot;: &quot;Authenticated RCE via the WordPress Theme Editor&quot;, &quot;sev&quot;: &quot;critical&quot;}, {&quot;id&quot;: &quot;MR-F4&quot;, &quot;title&quot;: &quot;World-readable password hash file&quot;, &quot;sev&quot;: &quot;medium&quot;}, {&quot;id&quot;: &quot;MR-F5&quot;, &quot;title&quot;: &quot;Privilege escalation via SUID nmap&quot;, &quot;sev&quot;: &quot;critical&quot;}]}, {&quot;name&quot;: &quot;Kioptrix: Level 1&quot;, &quot;result&quot;: &quot;Root shell obtained via kernel exploit&quot;, &quot;findings&quot;: [{&quot;id&quot;: &quot;KIO-F1&quot;, &quot;title&quot;: &quot;Anonymous SMB access on outdated Samba&quot;, &quot;sev&quot;: &quot;medium&quot;}, {&quot;id&quot;: &quot;KIO-F2&quot;, &quot;title&quot;: &quot;Remote buffer overflow in Apache mod_ssl (OpenFuck)&quot;, &quot;sev&quot;: &quot;critical&quot;}, {&quot;id&quot;: &quot;KIO-F3&quot;, &quot;title&quot;: &quot;Local kernel privilege escalation (ptrace/kmod)&quot;, &quot;sev&quot;: &quot;critical&quot;}]}]}}">
+      <div class="win-bar"><i></i><i></i><i></i><span>jonard@portfolio: ~ (bash)</span></div>
+      <div class="win-body" id="shell-body" aria-live="polite">
+        <div class="shell-line">
+          <label class="shell-ps" for="shell-input">jonard@portfolio<em>:~</em>$</label>
+          <input class="shell-input" id="shell-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="type 'help'">
+        </div>
+      </div>
+    </div>
+    <p class="shell-hint">try:
+      <button type="button" data-cmd="help">help</button>
+      <button type="button" data-cmd="whoami">whoami</button>
+      <button type="button" data-cmd="skills">skills</button>
+      <button type="button" data-cmd="projects">projects</button>
+      <button type="button" data-cmd="hydra --demo">hydra --demo</button>
+      <button type="button" data-cmd="sudo hack">sudo hack</button>
+    </p>
+  </section>
+</div>
+
+<div class="band" id="contact" data-view="contact">
+  <section class="section reveal">
+    <h2><span class="h-text">./contact --send</span></h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="prose">Have a question, an opportunity, or just want to talk security? Send me a message.</p>
+        <p>Email: <a class="text-link" href="mailto:dumaganjonard0@gmail.com">dumaganjonard0@gmail.com</a></p>
+      </div>
+
+      <form class="contact-form" action="mailto:dumaganjonard0@gmail.com" method="post" enctype="text/plain" data-mailto="dumaganjonard0@gmail.com">
+        <label for="cf-name">name</label>
+        <input type="text" id="cf-name" name="name" maxlength="100" required autocomplete="name">
+        <label for="cf-email">email</label>
+        <input type="email" id="cf-email" name="email" maxlength="150" required autocomplete="email">
+        <label for="cf-message">message</label>
+        <textarea id="cf-message" name="message" rows="6" minlength="10" maxlength="3000" required></textarea>
+        <div class="hp-field" aria-hidden="true">
+          <label for="cf-website">Leave this field empty</label>
+          <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="btn-primary">./send_message</button>
+      </form>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="footer">
+  <p class="fine">&copy; 2026 Jonard V. Dumagan &mdash; <span id="uptime">session started</span></p>
+</footer>
+
+<!-- Certificate / screenshot viewer (without JavaScript the link just opens the image) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview" title="Close (Esc)">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+  <p class="lightbox-caption" id="lightbox-caption"></p>
+</div>
+
+<!-- Byte: the talking hacker guide. Needs JavaScript, so it stays hidden without it. All text is set by js/guide.js. -->
+<aside class="guide" id="guide" data-guide="{&quot;handle&quot;: &quot;jonard&quot;, &quot;name&quot;: &quot;Jonard V. Dumagan&quot;, &quot;tagline&quot;: &quot;Web Penetration Tester | Web Developer | Security Researcher&quot;, &quot;location&quot;: &quot;Bongbong, Ozamiz City, Misamis Occidental, Philippines&quot;, &quot;email&quot;: &quot;dumaganjonard0@gmail.com&quot;, &quot;about&quot;: &quot;I am an aspiring cybersecurity professional and web developer focused on web application security, penetration testing, social engineering, and secure web development. My experience combines hands-on web penetration testing with web development, allowing me to approach applications from both an offensive and defensive perspective. I have built intentionally vulnerable web applications and virtual security laboratories to practice reconnaissance, enumeration, vulnerability identification, exploitation, privilege escalation, post-exploitation, cleanup, and security reporting. I also have an interest in social engineering and human-factor security, studying how attackers can exploit human behavior and organizational processes. I primarily use Kali Linux and have hands-on experience with security tools such as Burp Suite, Nmap, Gobuster, and Metasploit, along with basic experience using Wireshark. On the development side, I work with HTML, CSS, JavaScript, React, PHP, Node.js, and MySQL, with foundational knowledge of Python and Bash scripting. I am largely self-taught and continuously improve my skills through hands-on laboratories, TryHackMe, Hack The Box, personal security research, and practical development projects.&quot;, &quot;skills&quot;: {&quot;Web Penetration Testing&quot;: [&quot;Reconnaissance&quot;, &quot;Passive &amp; Active Reconnaissance&quot;, &quot;Scanning &amp; Enumeration&quot;, &quot;Vulnerability Assessment&quot;, &quot;Web Application Testing&quot;, &quot;Exploitation&quot;, &quot;Privilege Escalation&quot;, &quot;Post-Exploitation&quot;, &quot;Security Reporting&quot;, &quot;Vulnerability Documentation&quot;, &quot;Remediation Analysis&quot;], &quot;Web Application Security&quot;: [&quot;SQL Injection&quot;, &quot;Cross-Site Scripting (XSS)&quot;, &quot;IDOR / Broken Access Control&quot;, &quot;Authentication Vulnerabilities&quot;, &quot;File Upload Vulnerabilities&quot;, &quot;Privilege Escalation&quot;, &quot;Basic Web Application Security Testing&quot;], &quot;Social Engineering &amp; Human Security&quot;: [&quot;Social Engineering Fundamentals&quot;, &quot;Human-Factor Security&quot;, &quot;Phishing Awareness Concepts&quot;, &quot;Pretexting Concepts&quot;, &quot;Security Awareness Testing&quot;, &quot;Identifying Social Engineering Attack Vectors&quot;, &quot;Social Engineering Risk Assessment&quot;, &quot;Security Awareness &amp; Mitigation&quot;], &quot;Security Tools&quot;: [&quot;Burp Suite&quot;, &quot;Nmap&quot;, &quot;Gobuster&quot;, &quot;Metasploit&quot;, &quot;Wireshark — Basic&quot;, &quot;Kali Linux&quot;, &quot;Hydra&quot;], &quot;Web Development&quot;: [&quot;HTML&quot;, &quot;CSS&quot;, &quot;JavaScript&quot;, &quot;React&quot;, &quot;PHP&quot;, &quot;Node.js&quot;, &quot;MySQL&quot;], &quot;Scripting&quot;: [&quot;Python — Basic&quot;, &quot;Bash — Basic&quot;], &quot;Security Practice&quot;: [&quot;TryHackMe&quot;, &quot;Hack The Box&quot;, &quot;Personal Security Research&quot;, &quot;Virtual Security Laboratories&quot;, &quot;Intentionally Vulnerable Applications&quot;]}, &quot;projects&quot;: [{&quot;title&quot;: &quot;VulnSchool - Intentionally Vulnerable Web App&quot;, &quot;desc&quot;: &quot;A DVWA-style, intentionally vulnerable school management system I built in PHP, MySQL and JavaScript for hands-on web penetration testing practice. Every module has Low / Medium / High difficulty so you can compare exploitable code, weak filtering and the properly fixed version.\n\nCovers SQL injection (auth bypass, UNION, cookie- and header-based, boolean / error / time-based blind), stored XSS, IDOR, CSRF and social engineering scenarios, plus an \&quot;XSS Guardian\&quot; that detects stored payloads and resets the whole lab. For educational use in an isolated lab only.&quot;, &quot;url&quot;: &quot;vulnschool.html&quot;, &quot;repo&quot;: &quot;&quot;}, {&quot;title&quot;: &quot;Jonard Scientific Calculator&quot;, &quot;desc&quot;: &quot;A 3D hacker-themed scientific calculator built with plain HTML, CSS and JavaScript. It has 40+ functions, DEG/RAD/GRAD modes, memory keys, a shift layer, sound effects, and a body you can flip over to see the back panel.&quot;, &quot;url&quot;: &quot;https://dumaganjonard0-ship-it.github.io/calculator/&quot;, &quot;repo&quot;: &quot;&quot;}, {&quot;title&quot;: &quot;RPS//EXPLOIT&quot;, &quot;desc&quot;: &quot;A 3D hacker-style Rock Paper Scissors game. Outplay the firewall AI with animated 3D cubes, sound effects and keyboard controls. Win 5 rounds to get root access.&quot;, &quot;url&quot;: &quot;https://dumaganjonard0-ship-it.github.io/rock-paper-scissors/&quot;, &quot;repo&quot;: &quot;&quot;}], &quot;method&quot;: [{&quot;n&quot;: &quot;01&quot;, &quot;title&quot;: &quot;Authorization &amp; Scope&quot;, &quot;desc&quot;: &quot;Establish the testing scope, objectives, rules of engagement, and authorized targets before beginning security testing.&quot;}, {&quot;n&quot;: &quot;02&quot;, &quot;title&quot;: &quot;Reconnaissance&quot;, &quot;desc&quot;: &quot;Gather relevant information about the target using passive or active reconnaissance techniques, depending on the testing scope.&quot;}, {&quot;n&quot;: &quot;03&quot;, &quot;title&quot;: &quot;Scanning &amp; Enumeration&quot;, &quot;desc&quot;: &quot;Identify exposed services, technologies, directories, endpoints, applications, and potential attack surfaces.&quot;}, {&quot;n&quot;: &quot;04&quot;, &quot;title&quot;: &quot;Vulnerability Analysis&quot;, &quot;desc&quot;: &quot;Analyze discovered functionality and services to identify potential security weaknesses and determine which findings require further validation.&quot;}, {&quot;n&quot;: &quot;05&quot;, &quot;title&quot;: &quot;Exploitation&quot;, &quot;desc&quot;: &quot;Safely validate confirmed vulnerabilities and demonstrate their potential impact within the authorized testing environment.&quot;}, {&quot;n&quot;: &quot;06&quot;, &quot;title&quot;: &quot;Privilege Escalation&quot;, &quot;desc&quot;: &quot;Where applicable, investigate whether weaknesses can be leveraged to obtain higher privileges following initial access.&quot;}, {&quot;n&quot;: &quot;07&quot;, &quot;title&quot;: &quot;Social Engineering Assessment&quot;, &quot;desc&quot;: &quot;Where explicitly authorized, assess human-factor security risks and organizational exposure to social-engineering techniques.&quot;}, {&quot;n&quot;: &quot;08&quot;, &quot;title&quot;: &quot;Post-Exploitation&quot;, &quot;desc&quot;: &quot;Assess the potential impact of successful exploitation while remaining within the defined testing scope.&quot;}, {&quot;n&quot;: &quot;09&quot;, &quot;title&quot;: &quot;Cleanup&quot;, &quot;desc&quot;: &quot;Remove testing artifacts and restore the laboratory environment where appropriate.&quot;}, {&quot;n&quot;: &quot;10&quot;, &quot;title&quot;: &quot;Reporting&quot;, &quot;desc&quot;: &quot;Document findings with evidence, technical details, impact, reproduction steps, severity, and recommended remediation.&quot;}], &quot;certs&quot;: [&quot;TryHackMe - Pre Security Learning Path&quot;], &quot;social&quot;: [], &quot;report&quot;: {&quot;title&quot;: &quot;Ethical Hacking Engagement Report&quot;, &quot;pages&quot;: 11, &quot;pdf&quot;: &quot;docs/Dumagan_Ethical_Hacking_Vulnerability_Report.pdf&quot;, &quot;engagements&quot;: [{&quot;name&quot;: &quot;Mr. Robot: 1&quot;, &quot;result&quot;: &quot;Root shell obtained, all 3 keys captured&quot;, &quot;findings&quot;: [{&quot;id&quot;: &quot;MR-F1&quot;, &quot;title&quot;: &quot;Username enumeration via verbose login errors&quot;, &quot;sev&quot;: &quot;medium&quot;}, {&quot;id&quot;: &quot;MR-F2&quot;, &quot;title&quot;: &quot;Weak credential hygiene, brute-forceable login&quot;, &quot;sev&quot;: &quot;high&quot;}, {&quot;id&quot;: &quot;MR-F3&quot;, &quot;title&quot;: &quot;Authenticated RCE via the WordPress Theme Editor&quot;, &quot;sev&quot;: &quot;critical&quot;}, {&quot;id&quot;: &quot;MR-F4&quot;, &quot;title&quot;: &quot;World-readable password hash file&quot;, &quot;sev&quot;: &quot;medium&quot;}, {&quot;id&quot;: &quot;MR-F5&quot;, &quot;title&quot;: &quot;Privilege escalation via SUID nmap&quot;, &quot;sev&quot;: &quot;critical&quot;}]}, {&quot;name&quot;: &quot;Kioptrix: Level 1&quot;, &quot;result&quot;: &quot;Root shell obtained via kernel exploit&quot;, &quot;findings&quot;: [{&quot;id&quot;: &quot;KIO-F1&quot;, &quot;title&quot;: &quot;Anonymous SMB access on outdated Samba&quot;, &quot;sev&quot;: &quot;medium&quot;}, {&quot;id&quot;: &quot;KIO-F2&quot;, &quot;title&quot;: &quot;Remote buffer overflow in Apache mod_ssl (OpenFuck)&quot;, &quot;sev&quot;: &quot;critical&quot;}, {&quot;id&quot;: &quot;KIO-F3&quot;, &quot;title&quot;: &quot;Local kernel privilege escalation (ptrace/kmod)&quot;, &quot;sev&quot;: &quot;critical&quot;}]}]}, &quot;philosophy&quot;: &quot;I believe effective cybersecurity requires understanding both technical vulnerabilities and human factors. Web applications can contain technical weaknesses, while organizations can also face risks resulting from human behavior, insufficient security awareness, or poorly defined processes. My goal is to understand both attack surfaces and use that knowledge to identify weaknesses, communicate risk clearly, and contribute to stronger security practices.&quot;, &quot;career&quot;: &quot;I am seeking opportunities where I can continue developing my skills in Web Application Security, Penetration Testing, Social Engineering &amp; Security Awareness, Application Security, Vulnerability Assessment, Security Research, Web Development, and Security-focused Development. I am particularly interested in junior-level roles where I can work with experienced security or development teams, contribute to real-world projects, and continue building practical expertise.&quot;, &quot;docs&quot;: {&quot;title&quot;: &quot;Ethical Hacking Engagement Report&quot;, &quot;subtitle&quot;: &quot;Simulated black-box and authenticated penetration tests&quot;, &quot;file&quot;: &quot;docs/Dumagan_Ethical_Hacking_Vulnerability_Report.pdf&quot;, &quot;cover&quot;: &quot;docs/report-cover.png&quot;, &quot;thumb&quot;: &quot;docs/report-cover-thumb.png&quot;, &quot;pages&quot;: 11, &quot;type&quot;: &quot;Self-directed lab exercise (VulnHub)&quot;, &quot;classification&quot;: &quot;Training / non-production&quot;, &quot;summary&quot;: &quot;Two self-directed penetration tests against intentionally vulnerable VulnHub machines, run end to end from network discovery to root. Both targets were fully compromised. The root causes are common in real systems: outdated software, verbose login errors, weak credentials, and loose permissions on files and privileged binaries.&quot;, &quot;notice&quot;: &quot;Everything in this report was done in an isolated VirtualBox lab against machines I own and that are built to be attacked. No production systems or third parties were involved.&quot;, &quot;scope&quot;: [[&quot;Type&quot;, &quot;Authorized self-directed training exercise (home lab)&quot;], [&quot;Network&quot;, &quot;Isolated VirtualBox NAT network&quot;], [&quot;Style&quot;, &quot;Black-box, unauthenticated start, full chain to root&quot;], [&quot;Attacker&quot;, &quot;Kali Linux&quot;], [&quot;Objective&quot;, &quot;Recover all CTF flags and obtain root access&quot;]], &quot;phases&quot;: [&quot;Reconnaissance&quot;, &quot;Enumeration&quot;, &quot;Vulnerability analysis&quot;, &quot;Exploitation&quot;, &quot;Post-exploitation&quot;], &quot;engagements&quot;: [{&quot;id&quot;: &quot;mr-robot&quot;, &quot;name&quot;: &quot;Mr. Robot: 1&quot;, &quot;target&quot;: &quot;10.0.2.4&quot;, &quot;rooted&quot;: true, &quot;result&quot;: &quot;Root shell obtained, all 3 keys captured&quot;, &quot;intro&quot;: &quot;A WordPress box. A small web-only attack surface turned into full compromise through one leaked wordlist, one chatty login form and a few permission mistakes.&quot;, &quot;steps&quot;: [[&quot;Recon&quot;, &quot;Host discovery and a full TCP sweep showed a web-only surface: HTTP and HTTPS on Apache, with SSH closed.&quot;], [&quot;Enumerate&quot;, &quot;WhatWeb, Gobuster and WPScan fingerprinted WordPress 4.3.1. The robots.txt file exposed the first key and a custom password wordlist (858,160 lines, about 11,452 unique).&quot;], [&quot;Find the user&quot;, &quot;The login form gave different errors for unknown and known usernames, which confirmed the account elliot.&quot;], [&quot;Get credentials&quot;, &quot;A dictionary attack with the deduplicated wordlist recovered the admin password. There was no lockout or rate limiting.&quot;], [&quot;Foothold&quot;, &quot;The WordPress Theme Editor let an admin replace 404.php with a PHP reverse shell, giving a shell as the web user daemon.&quot;], [&quot;Move sideways&quot;, &quot;A world-readable MD5 hash in the robot user&#x27;s home directory was cracked offline with John the Ripper, then su to robot.&quot;], [&quot;Root&quot;, &quot;A legacy SUID nmap binary has an interactive mode that can spawn a shell, and the shell inherited root. All three keys recovered.&quot;]], &quot;findings&quot;: [{&quot;id&quot;: &quot;MR-F1&quot;, &quot;title&quot;: &quot;Username enumeration via verbose login errors&quot;, &quot;severity&quot;: &quot;medium&quot;, &quot;description&quot;: &quot;The login form returns different errors for an unknown username and for a known username with a wrong password. That confirmed elliot as a valid account.&quot;, &quot;impact&quot;: &quot;Lets an attacker confirm accounts before a brute-force or credential-stuffing attack.&quot;, &quot;fix&quot;: &quot;Return one generic error for every failed login.&quot;}, {&quot;id&quot;: &quot;MR-F2&quot;, &quot;title&quot;: &quot;Weak credential hygiene, brute-forceable login&quot;, &quot;severity&quot;: &quot;high&quot;, &quot;description&quot;: &quot;With a confirmed username and no lockout or rate limiting, a dictionary attack against the login form recovered the password.&quot;, &quot;impact&quot;: &quot;Full authenticated access to the WordPress admin panel as elliot.&quot;, &quot;fix&quot;: &quot;Add account lockout or rate limiting and enforce a strong password policy.&quot;}, {&quot;id&quot;: &quot;MR-F3&quot;, &quot;title&quot;: &quot;Authenticated RCE via the WordPress Theme Editor&quot;, &quot;severity&quot;: &quot;critical&quot;, &quot;description&quot;: &quot;Appearance, then Theme Editor, lets any user with the edit_themes capability (admins by default) change PHP theme files from the browser. I used it to overwrite the active theme&#x27;s 404.php with a reverse shell.&quot;, &quot;impact&quot;: &quot;Code execution as the web server user (daemon), the first shell on the host.&quot;, &quot;fix&quot;: &quot;Disable the editors in production with DISALLOW_FILE_EDIT and keep WordPress core and themes updated.&quot;}, {&quot;id&quot;: &quot;MR-F4&quot;, &quot;title&quot;: &quot;World-readable password hash file&quot;, &quot;severity&quot;: &quot;medium&quot;, &quot;description&quot;: &quot;The robot user&#x27;s home directory held a world-readable MD5 hash file, while the second key file was correctly restricted.&quot;, &quot;impact&quot;: &quot;Offline cracking with John the Ripper allowed a move from daemon to robot.&quot;, &quot;fix&quot;: &quot;Make credential material readable only by its owner.&quot;}, {&quot;id&quot;: &quot;MR-F5&quot;, &quot;title&quot;: &quot;Privilege escalation via SUID nmap&quot;, &quot;severity&quot;: &quot;critical&quot;, &quot;description&quot;: &quot;A legacy /usr/local/bin/nmap had the SUID bit set. Its interactive mode can spawn an operating-system shell, which inherits root.&quot;, &quot;impact&quot;: &quot;Full root shell and all three keys recovered.&quot;, &quot;fix&quot;: &quot;Remove the SUID bit (chmod u-s) from nmap and from any binary that does not strictly need it.&quot;}]}, {&quot;id&quot;: &quot;kioptrix&quot;, &quot;name&quot;: &quot;Kioptrix: Level 1&quot;, &quot;target&quot;: &quot;10.0.2.5&quot;, &quot;rooted&quot;: true, &quot;result&quot;: &quot;Root shell obtained via kernel exploit&quot;, &quot;intro&quot;: &quot;An early-2000s Red Hat box. One outdated web stack was enough to collapse the whole privilege boundary in a single chain.&quot;, &quot;steps&quot;: [[&quot;Recon&quot;, &quot;The VM needed a virtual NIC change (Intel PRO/1000 to PCnet-PCI II) to show up on the lab network. A service scan found legacy Red Hat Linux with OpenSSH 2.9p2, Apache 1.3.20 with mod_ssl 2.8.4 and OpenSSL 0.9.6b, RPC and Samba.&quot;], [&quot;Try Samba&quot;, &quot;Null-session SMB access was open. The Samba trans2open exploit through Metasploit gave no stable session, so I pivoted.&quot;], [&quot;Match the exploit&quot;, &quot;Searchsploit matched the mod_ssl and OpenSSL versions to the public OpenFuck overflow. I confirmed the offsets by hand against the exploit&#x27;s lookup table.&quot;], [&quot;Fix the exploit&quot;, &quot;The first run lost its shell because the exploit downloads a helper file from a long-dead URL. I hosted the helper locally and patched the exploit to fetch it from my attacker host, and the next run (offset 0x6b) worked.&quot;], [&quot;Root&quot;, &quot;The helper, a ptrace/kmod kernel exploit, escalated the new shell straight to root in one chain.&quot;]], &quot;findings&quot;: [{&quot;id&quot;: &quot;KIO-F1&quot;, &quot;title&quot;: &quot;Anonymous SMB access on outdated Samba&quot;, &quot;severity&quot;: &quot;medium&quot;, &quot;description&quot;: &quot;Null-session enumeration of shares and host details worked, and the protocol behavior matched the old, vulnerable 2.2.x branch.&quot;, &quot;impact&quot;: &quot;Information disclosure that helps an attacker&#x27;s recon. The trans2open exploit gave no stable session on this build.&quot;, &quot;fix&quot;: &quot;Disable anonymous and null-session SMB access.&quot;}, {&quot;id&quot;: &quot;KIO-F2&quot;, &quot;title&quot;: &quot;Remote buffer overflow in Apache mod_ssl (OpenFuck)&quot;, &quot;severity&quot;: &quot;critical&quot;, &quot;description&quot;: &quot;Apache 1.3.20 with mod_ssl 2.8.4 and OpenSSL 0.9.6b is publicly known to be exploitable. The flaw affects mod_ssl before 2.8.7.&quot;, &quot;impact&quot;: &quot;Remote, unauthenticated code execution against the web server over SSL.&quot;, &quot;fix&quot;: &quot;Retire the end-of-life Apache, mod_ssl and OpenSSL stack.&quot;}, {&quot;id&quot;: &quot;KIO-F3&quot;, &quot;title&quot;: &quot;Local kernel privilege escalation (ptrace/kmod)&quot;, &quot;severity&quot;: &quot;critical&quot;, &quot;description&quot;: &quot;A kernel exploit for a known ptrace and module-loading race, compiled on the target, escalated the fresh shell to root.&quot;, &quot;impact&quot;: &quot;Immediate root shell, with no extra enumeration or credential theft needed.&quot;, &quot;fix&quot;: &quot;Patch or replace the end-of-life kernel and keep a regular patch cadence.&quot;}]}], &quot;roadmap&quot;: [[&quot;Patch or decommission end-of-life OS and services (Apache, mod_ssl, OpenSSL, kernel, WordPress core)&quot;, &quot;KIO-F2, KIO-F3, MR-F3&quot;], [&quot;Remove unnecessary SUID bits from utilities that can spawn shells&quot;, &quot;MR-F5&quot;], [&quot;Disable the WordPress Theme and Plugin editor in production&quot;, &quot;MR-F3&quot;], [&quot;Use generic login errors and add lockout or rate limiting&quot;, &quot;MR-F1, MR-F2&quot;], [&quot;Disable anonymous and null-session SMB access&quot;, &quot;KIO-F1&quot;], [&quot;Restrict credential and hash files to their owner&quot;, &quot;MR-F4&quot;]], &quot;tools&quot;: [[&quot;Recon&quot;, [&quot;Nmap&quot;, &quot;WhatWeb&quot;, &quot;Gobuster&quot;, &quot;cURL&quot;]], [&quot;Web / CMS&quot;, [&quot;WPScan&quot;, &quot;Browser DevTools&quot;]], [&quot;Credentials&quot;, [&quot;Hydra&quot;, &quot;John the Ripper&quot;]], [&quot;Exploitation&quot;, [&quot;Metasploit&quot;, &quot;Searchsploit&quot;, &quot;GCC&quot;]], [&quot;Post-exploitation&quot;, [&quot;netcat&quot;, &quot;Python pty&quot;, &quot;SUID and kernel privesc&quot;]], [&quot;Lab&quot;, [&quot;VirtualBox&quot;, &quot;Kali Linux&quot;]]], &quot;pdf&quot;: &quot;docs/Dumagan_Ethical_Hacking_Vulnerability_Report.pdf&quot;, &quot;counts&quot;: {&quot;critical&quot;: 4, &quot;high&quot;: 1, &quot;medium&quot;: 3, &quot;low&quot;: 0}, &quot;total&quot;: 8}}" aria-label="Byte, the hacker guide" hidden>
+  <div class="g-panel" id="g-panel">
+    <div class="win-bar"><i></i><i></i><i></i><span>byte@guide: ~/tour</span></div>
+    <div class="g-bubble" id="g-bubble">
+      <p class="g-you" id="g-you" hidden></p>
+      <p class="g-say" id="g-say" aria-hidden="true"></p>
+      <p class="g-sr" id="g-live" aria-live="polite"></p>
+    </div>
+    <div class="g-chips" id="g-chips"></div>
+    <div class="g-ctl" id="g-ctl">
+      <button type="button" id="g-voice" aria-pressed="true">voice: on</button>
+      <button type="button" id="g-pause" aria-pressed="false">pause</button>
+      <button type="button" id="g-skip">skip &raquo;</button>
+      <button type="button" id="g-hide" aria-label="Minimize Byte">hide</button>
+    </div>
+    <form class="g-ask" id="g-ask" autocomplete="off">
+      <label class="g-sr" for="g-input">Ask Byte a question</label>
+      <input id="g-input" type="text" maxlength="100" placeholder="ask me anything..." autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="submit" aria-label="Send question">&gt;</button>
+    </form>
+  </div>
+  <button type="button" class="g-avatar" id="g-avatar" aria-label="Byte, the hacker guide. Click to talk to him.">
+    <canvas id="g-canvas" width="320" height="360" aria-hidden="true"></canvas>
+  </button>
+</aside>
+
+<script defer src="js/vendor/three.min.js"></script>
+<script defer src="js/scene3d.js"></script>
+<script defer src="js/byte3d.js"></script>
+<script defer src="js/script.js"></script>
+<script defer src="js/guide.js"></script>
+<script defer src="js/depth3d.js"></script>
+<script defer src="js/emblem3d.js"></script>
+<script defer src="js/extras.js"></script>
+<script defer src="js/assemble.js"></script>
+<script defer src="js/static.js"></script>
+<script defer src="js/backnav.js"></script>
+<script defer src="js/puzzle.js"></script>
+</body>
+</html>

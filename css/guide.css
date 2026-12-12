@@ -1,0 +1,137 @@
+/* =====================================================================
+   BYTE — the talking hacker guide (js/guide.js).
+   Uses the colour variables from style.css. No inline styles are needed
+   anywhere (strict Content-Security-Policy), everything lives here.
+   ===================================================================== */
+
+.guide {
+  position: fixed; right: 12px; bottom: 12px; z-index: 1200;
+  display: flex; align-items: flex-end; gap: 4px;
+  max-width: calc(100vw - 16px);
+  pointer-events: none; /* only the panel and the avatar catch clicks */
+  font-family: var(--mono);
+}
+.guide[hidden] { display: none; }
+.guide > * { pointer-events: auto; }
+.guide.is-in { animation: g-rise .7s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes g-rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Speech panel ---------- */
+.g-panel {
+  position: relative;
+  width: 340px; max-width: calc(100vw - 140px);
+  margin-bottom: 20px;
+  display: flex; flex-direction: column;
+  background: rgba(3, 14, 9, .95);
+  border: 1px solid var(--accent2);
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), .08), 0 0 28px rgba(var(--accent-rgb), .14), 0 18px 50px rgba(0, 0, 0, .65);
+}
+.g-panel .win-bar { border-radius: 9px 9px 0 0; }
+/* little tail pointing at Byte */
+.g-panel::after {
+  content: ''; position: absolute; right: -7px; bottom: 38px; width: 12px; height: 12px;
+  background: rgba(3, 14, 9, 1); border-right: 1px solid var(--accent2); border-top: 1px solid var(--accent2);
+  transform: rotate(45deg);
+}
+
+.g-bubble {
+  padding: .8rem .95rem .55rem;
+  min-height: 5.4rem; max-height: min(36vh, 240px);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.g-you { margin: 0 0 .45rem; color: var(--cyan); font-size: .74rem; overflow-wrap: anywhere; }
+.g-you::before { content: '> '; color: var(--muted); }
+.g-you[hidden] { display: none; }
+.g-say { margin: 0; font-size: .84rem; line-height: 1.55; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.g-caret {
+  display: inline-block; width: .55em; height: 1.05em; vertical-align: -.14em; margin-left: 2px;
+  background: var(--accent); box-shadow: var(--glow); animation: cursor-blink 1s steps(1) infinite;
+}
+.g-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* quick-reply chips */
+.g-chips { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0 .95rem .65rem; }
+.g-chips:empty { display: none; }
+.g-chips button, .g-ctl button {
+  background: none; border: 1px solid var(--border); color: var(--accent);
+  font: inherit; font-size: .72rem; line-height: 1.3; padding: .2rem .6rem; cursor: pointer; border-radius: 3px;
+}
+.g-chips button { border-color: var(--accent2); }
+.g-chips button:hover, .g-chips button:focus-visible,
+.g-ctl button:hover, .g-ctl button:focus-visible { background: var(--accent); color: #00110a; outline: none; }
+
+/* control row */
+.g-ctl { display: flex; flex-wrap: wrap; gap: .35rem; padding: .45rem .95rem; border-top: 1px solid var(--border); }
+.g-ctl button { color: var(--muted); font-size: .68rem; padding: .12rem .5rem; }
+.g-ctl button[aria-pressed="false"]#g-voice { color: var(--amber); border-color: #5a4000; }
+.g-ctl button[aria-pressed="true"]#g-pause { color: var(--amber); border-color: #5a4000; }
+.g-ctl button[disabled] { opacity: .45; cursor: not-allowed; }
+.g-ctl button[disabled]:hover { background: none; color: var(--muted); }
+#g-hide { margin-left: auto; }
+
+/* question box */
+.g-ask { display: flex; border-top: 1px solid var(--border); border-radius: 0 0 9px 9px; overflow: hidden; }
+.g-ask input {
+  flex: 1; min-width: 0; background: transparent; border: 0; outline: 0;
+  color: var(--text); font: inherit; font-size: .8rem; padding: .6rem .9rem;
+  caret-color: var(--accent);
+}
+.g-ask input::placeholder { color: var(--muted); opacity: .7; }
+.g-ask:focus-within { box-shadow: inset 0 0 0 1px var(--accent2); }
+.g-ask button {
+  background: none; border: 0; border-left: 1px solid var(--border); color: var(--accent);
+  font: inherit; font-weight: 700; padding: 0 .95rem; cursor: pointer;
+}
+.g-ask button:hover, .g-ask button:focus-visible { background: var(--accent); color: #00110a; outline: none; }
+
+/* ---------- Byte himself ---------- */
+.g-avatar {
+  flex: none; position: relative; width: 196px; height: 220px; padding: 0; margin: 0;
+  background: none; border: 0; cursor: pointer; line-height: 0;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .6));
+  -webkit-tap-highlight-color: transparent;
+}
+.g-avatar canvas { width: 100%; height: 100%; display: block; }
+.g-avatar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
+
+/* minimized: only a small Byte is left */
+.guide.is-min .g-panel { display: none; }
+.guide.is-min .g-avatar {
+  width: 78px; height: 88px;
+  filter: drop-shadow(0 0 10px rgba(var(--accent-rgb), .55));
+  
+}
+@keyframes g-bob { 50% { transform: translateY(-5px); } }
+
+/* ---------- Tour spotlight (added to the element Byte is talking about) ---------- */
+.g-spot {
+  outline: 2px solid rgba(255, 176, 0, .9); outline-offset: 5px;
+  scroll-margin-top: 90px; scroll-margin-bottom: 120px;
+  animation: g-pulse 1.6s ease-in-out infinite;
+}
+@keyframes g-pulse {
+  0%, 100% { outline-color: rgba(255, 176, 0, .95); box-shadow: 0 0 14px rgba(255, 176, 0, .3); }
+  50%      { outline-color: rgba(255, 176, 0, .35); box-shadow: 0 0 30px rgba(255, 176, 0, .5); }
+}
+
+/* ---------- Small screens: panel above Byte, full width ---------- */
+@media (max-width: 700px) {
+  .guide { left: 8px; right: 8px; bottom: 8px; max-width: none; flex-direction: column; align-items: flex-end; gap: 0; }
+  .g-panel { width: 100%; max-width: none; margin-bottom: 0; }
+  .g-panel::after { right: 46px; bottom: -7px; transform: rotate(135deg); }
+  .g-bubble { min-height: 4.6rem; max-height: 26vh; }
+  .g-avatar { width: 104px; height: 117px; margin-top: 4px; }
+  .guide.is-min .g-avatar { width: 70px; height: 79px; }
+}
+@media (max-height: 560px) {
+  .g-bubble { max-height: 24vh; min-height: 3.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide.is-in, .guide.is-min .g-avatar, .g-spot, .g-caret { animation: none; }
+}
+@media print { .guide { display: none; } }

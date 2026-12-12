@@ -1,0 +1,47 @@
+/* Resume page: a paper sheet floating in 3D on screen, plain black-on-white when printed. */
+:root { --bg: #020806; --border: #0f3a28; --accent: #00ff9c; --accent2: #0b8a55; --text: #d1fae5; --accent-rgb: 0, 255, 156; --mono: 'JetBrains Mono', 'Fira Code', Consolas, Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .12), transparent 60%), var(--bg); color: #111; font: 14px/1.55 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; }
+.bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: center; gap: .8rem; padding: .9rem; background: rgba(2, 8, 6, .85);  border-bottom: 1px solid var(--border); }
+.rkey {
+  display: inline-flex; align-items: center; height: 38px; padding: 0 1.1rem; border-radius: 9px; cursor: pointer; text-decoration: none;
+  font: 700 .82rem var(--mono); color: var(--text); background: #071a12; border: 1px solid rgba(var(--accent-rgb), .45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 2px 0 var(--border), 0 3px 0 var(--border), 0 4px 0 #000, 0 10px 14px rgba(0, 0, 0, .5);
+  transition: transform .12s, box-shadow .12s;
+}
+.rkey:hover { transform: translateY(-2px); color: var(--accent); }
+.rkey:active { transform: translateY(3px); box-shadow: 0 1px 0 #000, 0 3px 6px rgba(0, 0, 0, .6); }
+.rkey-hot { color: #02100a; border-color: transparent; background: linear-gradient(180deg, var(--accent), var(--accent2)); }
+.rkey-hot:hover { color: #02100a; }
+
+.stage { padding: 2.2rem 1rem 4rem; perspective: 1600px; }
+.sheet {
+  --rx: 0deg; --ry: 0deg;
+  width: min(100%, 794px); min-height: 1000px; margin: 0 auto; padding: 56px 60px; background: #fff; color: #111; border-radius: 4px;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .25s ease-out;
+  box-shadow: 0 1px 0 #ddd, 0 2px 0 #ccc, 0 3px 0 #bbb, 0 40px 70px rgba(0, 0, 0, .65), 0 0 60px rgba(var(--accent-rgb), .12);
+}
+.r-head { border-bottom: 3px solid #111; padding-bottom: .9rem; margin-bottom: 1rem; }
+h1 { margin: 0; font-size: 2.1rem; letter-spacing: .01em; }
+.r-role { margin: .2rem 0 .5rem; font-weight: 600; color: #0b6b45; }
+.r-contact { margin: 0; font-size: .85rem; color: #444; word-break: break-word; }
+section { margin-top: 1.1rem; }
+h2 { margin: 0 0 .45rem; padding-bottom: .2rem; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: #0b6b45; border-bottom: 1px solid #cfd8d3; }
+h3 { margin: 0; font-size: .98rem; }
+p { margin: .15rem 0 .1rem; }
+.r-item { margin-bottom: .6rem; break-inside: avoid; }
+.r-skills { margin: 0; display: grid; grid-template-columns: 11.5rem 1fr; gap: .25rem 1rem; }
+.r-skills dt { font-weight: 700; }
+.r-skills dd { margin: 0; color: #333; }
+.r-list { margin: 0; padding-left: 1.2rem; }
+@media (max-width: 640px) { .sheet { padding: 28px 22px; } .r-skills { grid-template-columns: 1fr; } .r-skills dd { margin-bottom: .35rem; } }
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .stage { padding: 0; perspective: none; }
+  .sheet { width: 100%; min-height: 0; padding: 0; transform: none !important; box-shadow: none; border-radius: 0; }
+  a { color: inherit; text-decoration: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sheet { transition: none; } }

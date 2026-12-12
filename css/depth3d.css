@@ -1,0 +1,146 @@
+/* =====================================================================
+   REAL 3D DEPTH for the content cards (skills, toolkit, projects,
+   methodology, certificates). Driven by js/depth3d.js, which sets the
+   CSS variables below (spring physics + pointer + scroll position).
+
+   Each card is a physical slab: a few edge layers behind it give it
+   thickness, its content floats at different depths and slides with the
+   pointer (parallax), and its shadow moves as it tilts.
+   Without JavaScript every variable keeps its default and the cards stay flat.
+   ===================================================================== */
+
+:root [data-slab] {
+  --rx: 0deg; --ry: 0deg; --tz: 0px;   /* hover tilt + lift (spring) */
+  --sx: 0deg; --sz: 0px;               /* scroll position: cards lean as they travel through the viewport */
+  --px: .5; --py: .5;                  /* pointer position inside the card, 0..1 (drives parallax) */
+  --lit: 0;                            /* 0..1 how "lit up" the card is (hover) */
+  --shx: 0px; --shy: 16px; --shb: 30px;/* dynamic shadow */
+  position: relative; overflow: visible; transform-style: preserve-3d;
+  transform: translateZ(calc(var(--tz) + var(--sz))) rotateX(calc(var(--rx) + var(--sx))) rotateY(var(--ry));
+  transition: border-color .25s;       /* motion itself is spring-driven in JS, so no transform transition */
+  box-shadow: var(--shx) var(--shy) var(--shb) -12px rgba(0, 0, 0, .78), 0 0 calc(var(--lit) * 30px) rgba(var(--accent-rgb), calc(var(--lit) * .2));
+}
+
+/* thickness: dark plates stacked behind the card; perspective turns them into a visible edge */
+.slab-edge {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: #030d09; border: 1px solid rgba(var(--accent-rgb), .2);
+  transform: translateZ(calc(var(--k) * -4px));
+}
+[data-slab].is-hot .slab-edge { border-color: rgba(var(--accent-rgb), .5); }
+[data-slab] > .glare { transform: translateZ(1px); }
+[data-slab].is-hot .glare { opacity: 1; }
+
+/* ---------------- Skills: title floats above the list; list items pop forward in a wave ---------------- */
+.skill-card[data-slab]::before { /* the neon sweep line, drawn with background-position now that the card no longer clips */
+  width: 100%; border-radius: 10px 10px 0 0; animation: none;
+  background: linear-gradient(90deg, transparent 0 35%, var(--accent) 50%, transparent 65% 100%); background-size: 250% 100%;
+  animation: slab-sweep 3.5s linear infinite;
+}
+@keyframes slab-sweep { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+.skill-card[data-slab] h3 {
+  transform: translateZ(calc(22px + var(--lit) * 14px)) translate(calc((var(--px) - .5) * -5px), calc((var(--py) - .5) * -4px));
+  text-shadow: 0 6px 12px rgba(0, 0, 0, .6);
+}
+.skill-card[data-slab] ul { transform-style: preserve-3d; transform: translateZ(8px); }
+.skill-card[data-slab] li {
+  transform: translateZ(calc(var(--lit) * 10px)) translateX(calc((var(--px) - .5) * 4px));
+  transition: transform .4s cubic-bezier(.2, .9, .3, 1.2); transition-delay: calc(var(--j, 0) * 28ms);
+}
+
+/* ---------------- Methodology: extruded step numbers that rise out of the card ---------------- */
+.method-step[data-slab] .step-num {
+  display: inline-block; opacity: 1; color: var(--accent);
+  transform: translateZ(calc(40px + var(--lit) * 24px)) translate(calc((var(--px) - .5) * -6px), calc((var(--py) - .5) * -5px));
+  text-shadow: 1px 1px 0 var(--accent2), 2px 2px 0 #0a7a4c, 3px 3px 0 #086443, 4px 4px 0 #064e34, 6px 8px 12px rgba(0, 0, 0, .7), 0 0 18px rgba(var(--accent-rgb), .35);
+}
+.method-step[data-slab] h3 { transform: translateZ(18px); }
+.method-step[data-slab] p { transform: translateZ(8px); }
+.method-step[data-slab]::after { transform: translateZ(26px); text-shadow: var(--glow); }
+
+/* ---------------- Projects: screenshot is a window floating in front, with parallax inside it ---------------- */
+.project-card[data-slab] .win-bar { transform: translateZ(10px); border-radius: 9px 9px 0 0; }
+.project-card[data-slab] .shot-link { transform: translateZ(18px); box-shadow: 0 12px 24px -10px rgba(0, 0, 0, .85); }
+.project-card[data-slab] .shot-link img {
+  transform: scale(calc(1.12 + var(--lit) * .04)) translate(calc((var(--px) - .5) * -14px), calc((var(--py) - .5) * -10px));
+  transition: filter .3s;
+}
+.project-card[data-slab] .project-body h3 { transform: translateZ(22px); }
+.project-card[data-slab] .project-body .prose { transform: translateZ(8px); }
+.project-card[data-slab] .project-links { transform: translateZ(34px); }
+
+/* ---------------- Certificates: a framed plaque floating above its backing ---------------- */
+.cert-figure[data-slab] a { transform: translateZ(16px); border-radius: 9px 9px 0 0; overflow: hidden; box-shadow: 0 14px 22px -10px rgba(0, 0, 0, .9); }
+.cert-figure[data-slab] figcaption { transform: translateZ(8px); background: var(--card-bg); border-radius: 0 0 9px 9px; }
+
+/* ---------------- Toolkit: logos hover above the tile and cast a shadow onto it ---------------- */
+.tool-tile[data-slab] .tool-logo {
+  animation: none; transform-style: preserve-3d;
+  transform: translateZ(calc(48px + var(--lit) * 16px)) translate(calc((var(--px) - .5) * 10px), calc((var(--py) - .5) * 8px));
+}
+.tool-tile[data-slab] .tool-logo img {  animation-delay: calc(var(--i, 0) * -.7s); }
+@keyframes tool-bob { 50% { translate: 0 -6px; } }
+.tool-tile[data-slab] .tool-logo::after { /* contact shadow on the tile, directly below the floating logo */
+  content: ''; position: absolute; left: 50%; bottom: 2px; width: 84px; height: 20px; margin-left: -42px; border-radius: 50%;
+  background: radial-gradient(rgba(0, 0, 0, .6), transparent 70%);  pointer-events: none;
+  transform: translateZ(calc(-48px - var(--lit) * 16px)) translateX(calc((var(--px) - .5) * -14px));
+}
+.tool-tile[data-slab] .tool-info { transform: translateZ(20px); }
+.tool-tile.feat[data-slab] .tool-logo::after { width: 130px; margin-left: -65px; bottom: 14px; }
+
+/* ---------------- Entrances: cards drop in from depth, overshoot and settle ---------------- */
+.tabs [data-view].is-active [data-slab] {
+  animation: slab-in .95s cubic-bezier(.2, .9, .25, 1.12) backwards;
+  animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+}
+@keyframes slab-in {
+  0%   { opacity: 0; transform: translateY(80px) translateZ(-380px) rotateX(-52deg) rotateZ(2deg); }
+  50%  { opacity: 1; }
+  75%  { transform: translateY(-8px) translateZ(22px) rotateX(5deg); }
+  100% { opacity: 1; transform: translateZ(var(--sz)) rotateX(var(--sx)); }
+}
+/* section titles fold open like a hinged sign */
+.tabs [data-view].is-active .section h2 { transform-origin: 0 100%; animation: h2-flap .8s cubic-bezier(.2, .9, .3, 1.15) backwards; }
+@keyframes h2-flap { from { opacity: 0; transform: perspective(700px) rotateX(-85deg); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 700px) {
+  .skill-card[data-slab] h3 { transform: translateZ(12px); }
+  .method-step[data-slab] .step-num { transform: translateZ(24px); }
+  .tool-tile[data-slab] .tool-logo { transform: translateZ(28px); }
+  .tool-tile[data-slab] .tool-logo::after { transform: translateZ(-28px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tabs [data-view].is-active [data-slab], .tabs [data-view].is-active .section h2 { animation: none; }
+  .skill-card[data-slab]::before, .tool-tile[data-slab] .tool-logo img { animation: none; }
+  .skill-card[data-slab] li { transition: none; }
+}
+
+
+/* =====================================================================
+   Section emblems (js/emblem3d.js) + pointer light + click shockwaves (js/depth3d.js)
+   ===================================================================== */
+.section { position: relative; }
+.emblem {
+  position: absolute; top: 4px; right: 6px; width: 124px; height: 124px; z-index: 6; cursor: grab;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .55)) drop-shadow(0 0 12px rgba(var(--accent-rgb), .18));
+}
+.emblem:active { cursor: grabbing; }
+@media (max-width: 700px) { .emblem { width: 84px; height: 84px; top: 0; right: 0; } }
+
+/* a soft light that follows the pointer across the page */
+.fx-spot {
+  position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(circle 380px at var(--spx, 50%) var(--spy, 50%), rgba(var(--accent-rgb), .075), rgba(var(--cyan-rgb), .03) 45%, transparent 72%);
+  mix-blend-mode: screen;
+}
+.fx-spot.on { opacity: 1; }
+
+/* click shockwave: two rings expanding from the click point */
+.fx-ripple {
+  position: fixed; z-index: 950; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; pointer-events: none;
+  border: 2px solid rgba(var(--accent-rgb), .85); box-shadow: 0 0 14px rgba(var(--accent-rgb), .5), inset 0 0 8px rgba(var(--accent-rgb), .35);
+  animation: fx-ripple .75s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+.fx-ripple.two { border-color: rgba(var(--cyan-rgb), .8); animation-delay: .09s; opacity: 0; animation-fill-mode: both; }
+@keyframes fx-ripple { from { transform: scale(1); opacity: .95; } to { transform: scale(15); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fx-ripple { display: none; } .fx-spot { display: none; } }
