@@ -306,25 +306,26 @@
     function estimateSpeechMs(text, mood) {
       return utterancePlan(text, mood).reduce(function (a, it) { return a + it.t.length * 56 / Math.max(0.5, it.rate) + it.gap + 150; }, 200);
     }
+    var maleVoice = false;
     function pickVoice() {
       if (!canSpeak) { return; }
       var vs = [];
       try { vs = synth.getVoices() || []; } catch (e) { vs = []; }
       if (!vs.length) { return; }
       var en = vs.filter(function (v) { return /^en([-_]|$)/i.test(v.lang || ''); });
-      var us = en.filter(function (v) { return /^en[-_]US/i.test(v.lang || ''); });     // a clear American accent first
-      var pool = us.length ? us : en;
-      // young-sounding male voices, natural/neural ones first (they have the best accent and the most feeling);
-      // old or robotic ones (Fred, David, Mark, George, Daniel ...) are skipped unless nothing else exists
-      var prefs = [/andrew.*(natural|online)/i, /brian.*(natural|online)/i, /ryan.*(natural|online)/i, /eric.*(natural|online)/i, /steffan.*(natural|online)/i,
-        /guy.*(natural|online)/i, /christopher.*(natural|online)/i, /\baaron\b/i, /\bevan\b/i, /\bnathan\b/i, /google us english/i, /\btom\b/i, /\balex\b/i,
-        /(natural|neural|premium|enhanced).*male|male.*(natural|neural)/i, /(natural|neural|premium|enhanced)/i];
-      var old = /(fred|david|mark|george|daniel|ralph|bruce|albert|junior|zira|hazel|susan)/i;
+      var us = en.filter(function (v) { return /^en[-_]US/i.test(v.lang || ''); });
+      // MALE voices only, best sounding first. Any English accent beats switching to a female voice.
+      var prefs = [/\bandrew/i, /\bbrian/i, /\bryan\b/i, /\beric\b/i, /\bsteffan\b/i, /\bguy\b/i, /\bchristopher\b/i, /\broger\b/i,
+        /\baaron\b/i, /\bevan\b/i, /\bnathan\b/i, /\btom\b/i, /\balex\b/i, /\bdavid\b/i, /\bmark\b/i, /\bdaniel\b/i, /\bgeorge\b/i,
+        /\bjames\b/i, /\bfred\b/i, /\bmale\b/i];
       voice = null;
-      for (var i = 0; i < prefs.length && !voice; i++) {
-        for (var j = 0; j < pool.length; j++) { if (prefs[i].test(pool[j].name) && !old.test(pool[j].name)) { voice = pool[j]; break; } }
-      }
-      if (!voice) { voice = pool.filter(function (v) { return !old.test(v.name); })[0] || pool[0] || null; }
+      [us, en].forEach(function (pool) {
+        for (var i = 0; i < prefs.length && !voice; i++) {
+          for (var j = 0; j < pool.length; j++) { if (prefs[i].test(pool[j].name)) { voice = pool[j]; break; } }
+        }
+      });
+      maleVoice = !!voice;
+      if (!voice) { voice = us[0] || en[0] || null; }
     }
     function voiceActive() { return voiceOn && canSpeak && gestured && !minimized; }
 
@@ -352,7 +353,7 @@
           var it = plan[k], u, ended = false, ft = null;
           try { u = new SpeechSynthesisUtterance(it.t); } catch (e) { endOf(k); return; }
           if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-US'; }
-          u.rate = clampN(it.rate, 0.5, 1.5); u.pitch = clampN(it.pitch, 0.1, 2); u.volume = clampN(it.vol, 0.2, 1);
+          u.rate = clampN(it.rate, 0.5, 1.5); u.pitch = clampN(it.pitch * (maleVoice ? 0.82 : 0.6), 0.1, 2); u.volume = clampN(it.vol, 0.2, 1);
           function done() {
             if (ended) { return; }
             ended = true; clearTimeout(ft); uttActive = false;
